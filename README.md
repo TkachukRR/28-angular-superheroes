@@ -1,27 +1,51 @@
-# 37AngularSuperheroes
+# Angular Superheroes
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.2.
+A superhero battle game built with Angular 15. Find heroes through the public [SuperHero API](https://www.superheroapi.com), pick a favourite, fight a random opponent and collect power-ups. Your battle history is saved.
 
-## Development server
+**Live demo:** https://tkachukrr.github.io/28-angular-superheroes/
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Features
 
-## Code scaffolding
+- **Hero search by name** against the SuperHero API. Keeps your last 5 searches and has an on-screen letter keyboard.
+- **Hero details page** (`/hero-info/:heroName`) with each hero's power stats.
+- **Favourite heroes.** Pick the hero you'll fight with.
+- **Battles.** Your hero fights a random opponent (one of the API's IDs 1–731). Each side's power is the sum of its power stats plus a random bonus. A countdown timer runs before the winner is shown.
+- **Power-ups.** A win can earn power-ups such as Mjolnir, Flash boots or Captain America shield. Each one adds +10 to a power stat before a fight.
+- **Battle history.** A table that you can sort by hero, date, opponent or result.
+- **Login and session.** Users and sessions are kept in `localStorage`, and a session expires after 1 hour. The demo registers and signs in a demo user automatically.
+- **Route guards.** `AuthGuard` protects the user pages. `CheckFavouritesGuard` blocks the battle page until a hero is chosen.
+- **Custom email validators** (`supportsDomains`, `maxLengthAfterAt`, `allowedDotsBeforeAt`) in `shared/custom.validators.ts`.
+- **Message window** for success and warning notifications.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Tech stack
 
-## Build
+| Library | Version |
+|---|---|
+| [Angular](https://angular.dev) (NgModules, Router, Reactive Forms, HttpClient) | 15.1 |
+| [TypeScript](https://www.typescriptlang.org) | 4.9 |
+| [RxJS](https://rxjs.dev) | 7.8 |
+| ESLint (`@angular-eslint` 14.4) + Prettier 2 | |
+| Karma + Jasmine (unit tests) | 6.4 / 4.5 |
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Getting started
 
-## Running unit tests
+```bash
+npm install
+npm start              # ng serve, then open http://localhost:4200/
+npm run build          # production build into docs/ (served by GitHub Pages)
+npm test               # unit tests (Karma)
+npm run lint           # ESLint
+npm run prettier:check # check formatting
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Routes
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+| Path | Page |
+|---|---|
+| `/login` | Sign in |
+| `/user/search` | Hero search |
+| `/user/info/heroes` | Favourite heroes |
+| `/user/info/battles` | Battle history |
+| `/user/info/powerups` | Power-ups |
+| `/hero-info/:heroName` | Hero details |
+| `/battle` | Battle |
