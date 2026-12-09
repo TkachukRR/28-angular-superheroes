@@ -75,7 +75,7 @@ export class LoginPageComponent implements OnInit, AfterViewInit {
 		}
 		this.auth.login(this.loginForm.value['email']);
 		this.session.setActiveUser(registeredUser);
-		this.message.success('Sing in success');
+		this.message.success('Sign in success');
 		void this.router.navigate(['/user', 'search']);
 	}
 
@@ -90,6 +90,10 @@ export class LoginPageComponent implements OnInit, AfterViewInit {
     //
 		// 	return;
 		// }
+
+		if (this.checkRegisteredStatus()) {
+			return;
+		}
 
 		const newUser: RegisteredUser = {
 			id: new Date().getTime(),
