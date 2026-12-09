@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Hero } from '../interfaces';
+import { environment } from '../../../environments/environment';
 
-const BASE_URL = 'https://www.superheroapi.com';
-const TOKEN = '882862659490279';
+const API_URL = `${environment.superHeroApiUrl}/api.php/${environment.superHeroApiToken}`;
 
 export interface HeroesSuccessResponse {
 	response: 'success';
@@ -28,13 +28,13 @@ export class HeroesService {
 	public getByName(name: string) {
 		this.loading = true;
 
-		return this.http.get<HeroesSuccessResponse | HeroesErrorResponse>(`${BASE_URL}/api.php/${TOKEN}/search/${name}`);
+		return this.http.get<HeroesSuccessResponse | HeroesErrorResponse>(`${API_URL}/search/${name}`);
 	}
 
 	public getById(id: number) {
 		this.loading = true;
 
-		return this.http.get<Hero | HeroesErrorResponse>(`${BASE_URL}/api.php/${TOKEN}/${id}`);
+		return this.http.get<Hero | HeroesErrorResponse>(`${API_URL}/${id}`);
 	}
 
 	public getRecentSearches(): string[] {

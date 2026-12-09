@@ -40,3 +40,6 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Local API token (copy from environment.example.ts)
+/src/environments/environment.ts

@@ -33,6 +33,8 @@ A superhero battle game built with Angular 15. Find heroes through the public [S
 
 ```bash
 npm install
+cp src/environments/environment.example.ts src/environments/environment.ts
+# then paste your SuperHero API token into environment.ts
 npm start              # ng serve, then open http://localhost:4200/
 npm run build          # production build into docs/ (served by GitHub Pages)
 npm test               # unit tests (Karma)
