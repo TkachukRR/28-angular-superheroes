@@ -28,7 +28,7 @@
 	</ng-template>
 </div>
 
-<app-timer *ngIf="showTimer" (onTimerFinished)="onTimerFinished()"></app-timer>
+<app-timer *ngIf="showTimer" (timerFinished)="onTimerFinished()"></app-timer>
 
 <div *ngIf="showWinneer" class="winner">
 	<h2 class="winner__name">{{ (winner ? winner.name : 'Tie') | uppercase }} WIN</h2>

@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { PowerupsNames, PowerupsTitles } from 'src/app/shared/powersups.enums';
 import { CustomValidators } from '../../shared/custom.validators';
 import { LocalStorageService } from '../../shared/services/localStorage.service';
 import { RegisteredUser } from '../../shared/interfaces';
 import { AuthService } from '../../shared/services/auth.service';
-import { Router } from '@angular/router';
 import { MessageService } from '../../shared/services/message.service';
 import { UserSessionService } from '../../shared/services/user-session.service';
-import { PowerupsNames, PowerupsTitles } from 'src/app/shared/powersups.enums';
 
 @Component({
 	selector: 'app-login-page',
@@ -48,7 +48,7 @@ export class LoginPageComponent implements OnInit, AfterViewInit {
 			])
 		});
 
-    this.registrationNewUser()
+    this.registrationNewUser();
 	}
 
   public ngAfterViewInit(): void {

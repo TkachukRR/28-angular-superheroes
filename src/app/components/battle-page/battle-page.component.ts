@@ -4,6 +4,7 @@ import { PowerupsNames, PowerupsTitles } from 'src/app/shared/powersups.enums';
 import { HeroesService } from 'src/app/shared/services/heroes.service';
 import { RandomNumberService } from 'src/app/shared/services/random-number.service';
 import { UserSessionService } from 'src/app/shared/services/user-session.service';
+import { LocalStorageService } from 'src/app/shared/services/localStorage.service';
 import {
 	MAX_HERO_ID,
 	MAX_HERO_RANDOM_POWER,
@@ -13,7 +14,6 @@ import {
 	MIN_HERO_RANDOM_POWER,
 	MIN_OPPONENT_RANDOM_POWER
 } from './battle-page.constants';
-import { LocalStorageService } from 'src/app/shared/services/localStorage.service';
 
 @Component({
 	selector: 'app-battle-page',
@@ -143,7 +143,7 @@ export class BattlePageComponent implements OnInit {
 
 	private calculatePower(figter: Hero): number {
 		const powers = Object.values(figter.powerstats);
-		const totalPower = powers.reduce((total: number, power) => (total = total + +power), 0);
+		const totalPower = powers.reduce((total: number, power) => total + +power, 0);
 
 		return totalPower;
 	}

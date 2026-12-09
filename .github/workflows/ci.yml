@@ -26,6 +26,9 @@ jobs:
       - name: Create environment.ts from the example (no API token needed to build and test)
         run: cp src/environments/environment.example.ts src/environments/environment.ts
 
+      - name: Lint
+        run: npx ng lint
+
       - name: Build
         run: npx ng build
 

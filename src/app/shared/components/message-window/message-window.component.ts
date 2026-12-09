@@ -1,6 +1,6 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { MessageService } from '../../services/message.service';
 import { Subscription } from 'rxjs';
+import { MessageService } from '../../services/message.service';
 
 @Component({
 	selector: 'app-message-window',
@@ -8,7 +8,7 @@ import { Subscription } from 'rxjs';
 	styleUrls: ['./message-window.component.scss']
 })
 export class MessageWindowComponent implements OnInit, OnDestroy {
-	@Input() showTimeMs = 2000;
+	@Input() public showTimeMs = 2000;
 
 	public messageText = '';
 	public type = 'warning';
