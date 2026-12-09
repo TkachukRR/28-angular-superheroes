@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Hero } from '../../shared/interfaces';
 import { UserSessionService } from '../../shared/services/user-session.service';
 import { LocalStorageService } from '../../shared/services/localStorage.service';
-import { Router } from '@angular/router';
 
 @Component({
 	selector: 'app-favourite-hero-card',
@@ -15,7 +15,7 @@ export class FavouriteHeroCardComponent implements OnInit {
 	public fightsQuantity = 0;
 	public winsQuantity = 0;
 	public defeatsQuantity = 0;
-	@Input() hero!: Hero;
+	@Input() public hero!: Hero;
 
 	constructor(private userSession: UserSessionService, private storageService: LocalStorageService, private router: Router) {}
 

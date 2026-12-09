@@ -8,7 +8,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 export class TimerComponent implements OnInit {
 	public seconds!: number;
 	public milliseconds = 0;
-	@Output() public onTimerFinished: EventEmitter<void> = new EventEmitter();
+	@Output() public readonly timerFinished: EventEmitter<void> = new EventEmitter();
 
 	private timer!: any;
 
@@ -28,7 +28,7 @@ export class TimerComponent implements OnInit {
 				clearInterval(this.timer);
 				this.seconds = 0;
 				this.milliseconds = 0;
-				this.onTimerFinished.emit();
+				this.timerFinished.emit();
 			}
 		}, 10);
 	}

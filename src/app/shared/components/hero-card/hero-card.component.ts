@@ -1,8 +1,8 @@
 import { Component, Input } from '@angular/core';
+import { Router } from '@angular/router';
 import { Hero } from '../../interfaces';
 import { UserSessionService } from '../../services/user-session.service';
 import { LocalStorageService } from '../../services/localStorage.service';
-import { Router } from '@angular/router';
 
 @Component({
 	selector: 'app-hero-card',
@@ -12,7 +12,7 @@ import { Router } from '@angular/router';
 export class HeroCardComponent {
 	public isFavourite = false;
 	public isSelected = false;
-	@Input() hero!: Hero;
+	@Input() public hero!: Hero;
 
 	constructor(private userSession: UserSessionService, private storageService: LocalStorageService, private router: Router) {}
 
@@ -58,6 +58,6 @@ export class HeroCardComponent {
 	}
 
 	public showHeroInfo() {
-		this.router.navigate(['/hero-info', this.hero.name.trim().replace(' ', '_')]);
+		void this.router.navigate(['/hero-info', this.hero.name.trim().replace(' ', '_')]);
 	}
 }

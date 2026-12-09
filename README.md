@@ -38,6 +38,7 @@ cp src/environments/environment.example.ts src/environments/environment.ts
 npm start              # ng serve, then open http://localhost:4200/
 npm run build          # production build into dist/
 npm test               # unit tests (Karma)
+npm run lint           # ESLint
 ```
 
 ## Routes
@@ -51,3 +52,7 @@ npm test               # unit tests (Karma)
 | `/user/info/powerups` | Power-ups |
 | `/hero-info/:heroName` | Hero details |
 | `/battle` | Battle |
+
+## License
+
+[MIT](LICENSE)

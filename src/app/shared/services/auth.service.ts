@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { LocalStorageService } from './localStorage.service';
 import { ActiveUser } from '../interfaces';
+import { LocalStorageService } from './localStorage.service';
 import { MessageService } from './message.service';
 
 @Injectable()

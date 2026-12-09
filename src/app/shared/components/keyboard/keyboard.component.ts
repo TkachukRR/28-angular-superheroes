@@ -10,7 +10,7 @@ import { Hero } from '../../interfaces';
 })
 export class KeyboardComponent implements OnInit {
 	public keys: string[] = [];
-	@Output() public displayKeyValue: EventEmitter<string> = new EventEmitter<string>();
+	@Output() public readonly displayKeyValue: EventEmitter<string> = new EventEmitter<string>();
 
 	constructor(private hero: HeroesService, private message: MessageService) {}
 

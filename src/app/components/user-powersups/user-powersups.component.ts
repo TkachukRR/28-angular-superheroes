@@ -12,7 +12,7 @@ export class UserPowersupsComponent implements OnInit {
 
 	constructor(private userService: UserSessionService) {}
 
-	ngOnInit(): void {
+	public ngOnInit(): void {
 		this.setAvailablePowerups();
 	}
 

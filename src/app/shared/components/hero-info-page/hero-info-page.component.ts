@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
+import { switchMap } from 'rxjs';
 import { HeroesService } from '../../services/heroes.service';
 import { Hero } from '../../interfaces';
-import { switchMap } from 'rxjs';
 
 @Component({
 	selector: 'app-hero-info-page',

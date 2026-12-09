@@ -3,7 +3,7 @@
 	"version": 1,
 	"newProjectRoot": "projects",
 	"projects": {
-		"37-angular-superheroes": {
+		"superheroes": {
 			"projectType": "application",
 			"schematics": {
 				"@schematics/angular:component": {
@@ -58,10 +58,10 @@
 					"builder": "@angular-devkit/build-angular:dev-server",
 					"configurations": {
 						"production": {
-							"browserTarget": "37-angular-superheroes:build:production"
+							"browserTarget": "superheroes:build:production"
 						},
 						"development": {
-							"browserTarget": "37-angular-superheroes:build:development"
+							"browserTarget": "superheroes:build:development"
 						}
 					},
 					"defaultConfiguration": "development"
@@ -69,7 +69,7 @@
 				"extract-i18n": {
 					"builder": "@angular-devkit/build-angular:extract-i18n",
 					"options": {
-						"browserTarget": "37-angular-superheroes:build"
+						"browserTarget": "superheroes:build"
 					}
 				},
 				"test": {

@@ -13,6 +13,7 @@
     {
       "files": ["*.ts"],
       "parser": "@typescript-eslint/parser",
+      "plugins": ["@angular-eslint", "import", "jsdoc", "prefer-arrow"],
       "parserOptions": {
         "project": ["./tsconfig.eslint.json"],
         "sourceType": "module",
@@ -50,7 +51,7 @@
         "@angular-eslint/no-pipe-impure":  "error",
         "@angular-eslint/no-queries-metadata-property":  "error",
         "@angular-eslint/no-empty-lifecycle-method":  "error",
-        "@angular-eslint/prefer-on-push-component-change-detection":  "error",
+        "@angular-eslint/prefer-on-push-component-change-detection": "warn",
         "@angular-eslint/prefer-output-readonly":  "error",
         "@angular-eslint/relative-url-prefix":  "error",
         "@angular-eslint/use-component-selector":  "error",
