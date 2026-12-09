@@ -37,7 +37,7 @@ jobs:
           fi
           sed "s/YOUR_TOKEN_HERE/$SUPERHERO_API_TOKEN/" src/environments/environment.example.ts > src/environments/environment.ts
 
-      - run: npx ng build --output-path dist --base-href /28-angular-superheroes/
+      - run: npx ng build --output-path dist --base-href /superheroes/
 
       - name: Serve index.html for deep links
         run: cp dist/index.html dist/404.html
