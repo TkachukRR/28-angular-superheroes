@@ -16,7 +16,7 @@ A superhero battle game built with Angular 15. Find heroes through the public [S
 - **Battle history.** A table that you can sort by hero, date, opponent or result.
 - **Login and session.** Users and sessions are kept in `localStorage`, and a session expires after 1 hour. The demo registers and signs in a demo user automatically.
 - **Route guards.** `AuthGuard` protects the user pages. `CheckFavouritesGuard` blocks the battle page until a hero is chosen.
-- **Custom email validators** (`supportsDomains`, `maxLengthAfterAt`, `allowedDotsBeforeAt`) in `shared/custom.validators.ts`.
+- **Custom email validators** (`supportsDomains`, `maxLengthAfterAt`, `allowedDotsBeforeAt`) in `shared/custom.validators.ts`. The demo login skips validation so it can sign in automatically.
 - **Message window** for success and warning notifications.
 
 ## Tech stack
@@ -32,14 +32,12 @@ A superhero battle game built with Angular 15. Find heroes through the public [S
 ## Getting started
 
 ```bash
-npm install
+npm install --legacy-peer-deps   # @angular-eslint 14 declares a peer of @angular/cli <15
 cp src/environments/environment.example.ts src/environments/environment.ts
 # then paste your SuperHero API token into environment.ts
 npm start              # ng serve, then open http://localhost:4200/
 npm run build          # production build into dist/
 npm test               # unit tests (Karma)
-npm run lint           # ESLint
-npm run prettier:check # check formatting
 ```
 
 ## Routes
