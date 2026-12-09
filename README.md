@@ -4,7 +4,7 @@
 
 A superhero battle game built with Angular 15. Find heroes through the public [SuperHero API](https://www.superheroapi.com), pick a favourite, fight a random opponent and collect power-ups. Your battle history is saved.
 
-**Live demo:** https://tkachukrr.github.io/28-angular-superheroes/
+**Live demo:** https://tkachukrr.github.io/superheroes/
 
 ## Features
 
