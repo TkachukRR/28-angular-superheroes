@@ -36,7 +36,7 @@ npm install
 cp src/environments/environment.example.ts src/environments/environment.ts
 # then paste your SuperHero API token into environment.ts
 npm start              # ng serve, then open http://localhost:4200/
-npm run build          # production build into docs/ (served by GitHub Pages)
+npm run build          # production build into dist/
 npm test               # unit tests (Karma)
 npm run lint           # ESLint
 npm run prettier:check # check formatting
