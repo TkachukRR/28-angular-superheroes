@@ -10,9 +10,10 @@ import { MessageService } from '../../shared/services/message.service';
 import { UserSessionService } from '../../shared/services/user-session.service';
 
 @Component({
-	selector: 'app-login-page',
-	templateUrl: './login-page.component.html',
-	styleUrls: ['./login-page.component.scss']
+    selector: 'app-login-page',
+    templateUrl: './login-page.component.html',
+    styleUrls: ['./login-page.component.scss'],
+    standalone: false
 })
 export class LoginPageComponent implements OnInit, AfterViewInit {
 	public loginForm: FormGroup = new FormGroup({});

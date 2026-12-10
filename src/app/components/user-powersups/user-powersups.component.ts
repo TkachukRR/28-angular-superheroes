@@ -3,9 +3,10 @@ import { AvailablePowerup } from 'src/app/shared/interfaces';
 import { UserSessionService } from 'src/app/shared/services/user-session.service';
 
 @Component({
-	selector: 'app-user-powersups',
-	templateUrl: './user-powersups.component.html',
-	styleUrls: ['./user-powersups.component.scss']
+    selector: 'app-user-powersups',
+    templateUrl: './user-powersups.component.html',
+    styleUrls: ['./user-powersups.component.scss'],
+    standalone: false
 })
 export class UserPowersupsComponent implements OnInit {
 	public availablePowerups!: AvailablePowerup[];

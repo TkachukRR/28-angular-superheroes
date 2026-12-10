@@ -5,9 +5,10 @@ import { UserSessionService } from '../../shared/services/user-session.service';
 import { LocalStorageService } from '../../shared/services/localStorage.service';
 
 @Component({
-	selector: 'app-favourite-hero-card',
-	templateUrl: './favourite-hero-card.component.html',
-	styleUrls: ['./favourite-hero-card.component.scss']
+    selector: 'app-favourite-hero-card',
+    templateUrl: './favourite-hero-card.component.html',
+    styleUrls: ['./favourite-hero-card.component.scss'],
+    standalone: false
 })
 export class FavouriteHeroCardComponent implements OnInit {
 	public isFavourite = false;

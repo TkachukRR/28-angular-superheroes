@@ -3,9 +3,10 @@ import { Subscription } from 'rxjs';
 import { MessageService } from '../../services/message.service';
 
 @Component({
-	selector: 'app-message-window',
-	templateUrl: './message-window.component.html',
-	styleUrls: ['./message-window.component.scss']
+    selector: 'app-message-window',
+    templateUrl: './message-window.component.html',
+    styleUrls: ['./message-window.component.scss'],
+    standalone: false
 })
 export class MessageWindowComponent implements OnInit, OnDestroy {
 	@Input() public showTimeMs = 2000;

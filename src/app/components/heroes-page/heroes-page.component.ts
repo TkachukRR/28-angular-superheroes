@@ -3,9 +3,10 @@ import { HeroesService } from '../../shared/services/heroes.service';
 import { Hero } from '../../shared/interfaces';
 
 @Component({
-	selector: 'app-heroes-page',
-	templateUrl: './heroes-page.component.html',
-	styleUrls: ['./heroes-page.component.scss']
+    selector: 'app-heroes-page',
+    templateUrl: './heroes-page.component.html',
+    styleUrls: ['./heroes-page.component.scss'],
+    standalone: false
 })
 export class HeroesPageComponent implements OnInit {
 	public heroes!: Array<Hero>;

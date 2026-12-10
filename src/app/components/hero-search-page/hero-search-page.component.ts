@@ -4,9 +4,10 @@ import { HeroesService } from '../../shared/services/heroes.service';
 import { MessageService } from '../../shared/services/message.service';
 
 @Component({
-	selector: 'app-hero-search-page',
-	templateUrl: './hero-search-page.component.html',
-	styleUrls: ['./hero-search-page.component.scss']
+    selector: 'app-hero-search-page',
+    templateUrl: './hero-search-page.component.html',
+    styleUrls: ['./hero-search-page.component.scss'],
+    standalone: false
 })
 export class HeroSearchPageComponent implements OnInit {
 	public searchForm!: FormGroup;

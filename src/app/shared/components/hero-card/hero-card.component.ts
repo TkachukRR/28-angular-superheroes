@@ -5,9 +5,10 @@ import { UserSessionService } from '../../services/user-session.service';
 import { LocalStorageService } from '../../services/localStorage.service';
 
 @Component({
-	selector: 'app-hero-card',
-	templateUrl: './hero-card.component.html',
-	styleUrls: ['./hero-card.component.scss']
+    selector: 'app-hero-card',
+    templateUrl: './hero-card.component.html',
+    styleUrls: ['./hero-card.component.scss'],
+    standalone: false
 })
 export class HeroCardComponent {
 	public isFavourite = false;

@@ -5,9 +5,10 @@ import { HeroesService } from '../../services/heroes.service';
 import { Hero } from '../../interfaces';
 
 @Component({
-	selector: 'app-hero-info-page',
-	templateUrl: './hero-info-page.component.html',
-	styleUrls: ['./hero-info-page.component.scss']
+    selector: 'app-hero-info-page',
+    templateUrl: './hero-info-page.component.html',
+    styleUrls: ['./hero-info-page.component.scss'],
+    standalone: false
 })
 export class HeroInfoPageComponent implements OnInit {
 	public hero!: Hero;

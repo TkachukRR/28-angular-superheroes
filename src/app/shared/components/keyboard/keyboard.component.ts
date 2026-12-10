@@ -4,9 +4,10 @@ import { MessageService } from '../../services/message.service';
 import { Hero } from '../../interfaces';
 
 @Component({
-	selector: 'app-keyboard',
-	templateUrl: './keyboard.component.html',
-	styleUrls: ['./keyboard.component.scss']
+    selector: 'app-keyboard',
+    templateUrl: './keyboard.component.html',
+    styleUrls: ['./keyboard.component.scss'],
+    standalone: false
 })
 export class KeyboardComponent implements OnInit {
 	public keys: string[] = [];

@@ -3,9 +3,10 @@ import { Hero } from '../../shared/interfaces';
 import { UserSessionService } from '../../shared/services/user-session.service';
 
 @Component({
-	selector: 'app-user-heroes',
-	templateUrl: './user-heroes.component.html',
-	styleUrls: ['./user-heroes.component.scss']
+    selector: 'app-user-heroes',
+    templateUrl: './user-heroes.component.html',
+    styleUrls: ['./user-heroes.component.scss'],
+    standalone: false
 })
 export class UserHeroesComponent implements OnInit {
 	public favouriteHeroes!: Array<Hero>;

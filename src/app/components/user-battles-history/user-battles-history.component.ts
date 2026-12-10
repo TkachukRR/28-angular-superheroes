@@ -5,9 +5,10 @@ import { FightHistory, Hero, SortedFights } from '../../shared/interfaces';
 import { SortProperty } from './user-battles-sort-property.enum';
 
 @Component({
-	selector: 'app-user-battles-history',
-	templateUrl: './user-battles-history.component.html',
-	styleUrls: ['./user-battles-history.component.scss']
+    selector: 'app-user-battles-history',
+    templateUrl: './user-battles-history.component.html',
+    styleUrls: ['./user-battles-history.component.scss'],
+    standalone: false
 })
 export class UserBattlesHistoryComponent implements OnInit {
 	public favourites!: Hero[];

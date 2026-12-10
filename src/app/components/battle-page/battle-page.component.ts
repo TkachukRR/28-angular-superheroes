@@ -16,9 +16,10 @@ import {
 } from './battle-page.constants';
 
 @Component({
-	selector: 'app-battle-page',
-	templateUrl: './battle-page.component.html',
-	styleUrls: ['./battle-page.component.scss']
+    selector: 'app-battle-page',
+    templateUrl: './battle-page.component.html',
+    styleUrls: ['./battle-page.component.scss'],
+    standalone: false
 })
 export class BattlePageComponent implements OnInit {
 	public hero!: Hero;
