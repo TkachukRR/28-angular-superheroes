@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
-import { Hero, AvailablePowerup } from 'src/app/shared/interfaces';
-import { PowerupsNames, PowerupsTitles } from 'src/app/shared/powersups.enums';
-import { HeroesService } from 'src/app/shared/services/heroes.service';
-import { RandomNumberService } from 'src/app/shared/services/random-number.service';
-import { UserSessionService } from 'src/app/shared/services/user-session.service';
-import { LocalStorageService } from 'src/app/shared/services/localStorage.service';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Hero, AvailablePowerup } from '../../shared/interfaces';
+import { PowerupsNames, PowerupsTitles } from '../../shared/powersups.enums';
+import { HeroesService } from '../../shared/services/heroes.service';
+import { RandomNumberService } from '../../shared/services/random-number.service';
+import { UserSessionService } from '../../shared/services/user-session.service';
+import { LocalStorageService } from '../../shared/services/localStorage.service';
 import {
 	MAX_HERO_ID,
 	MAX_HERO_RANDOM_POWER,
@@ -17,8 +17,10 @@ import {
 
 @Component({
 	selector: 'app-battle-page',
+	standalone: false,
 	templateUrl: './battle-page.component.html',
-	styleUrls: ['./battle-page.component.scss']
+	styleUrls: ['./battle-page.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class BattlePageComponent implements OnInit {
 	public hero!: Hero;

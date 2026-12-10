@@ -1,4 +1,5 @@
-<div *ngIf="!loading" class="hero">
+@if (!loading) {
+<div class="hero">
 	<div class="hero__avater">
 		<img [src]="hero.image.url" alt="{{ hero.name }}" />
 	</div>
@@ -15,7 +16,6 @@
 				<li>Strength: {{ hero.powerstats.strength }}</li>
 			</ul>
 		</div>
-
 		<div class="hero__appearance appearance">
 			<h3 class="appearance__title">Appearance:</h3>
 			<ul class="appearance__list">
@@ -27,7 +27,6 @@
 				<li>Hair: {{ hero.appearance?.['hair-color'] }}</li>
 			</ul>
 		</div>
-
 		<div class="hero__biography biography">
 			<h3 class="biography__title">Biography:</h3>
 			<ul class="biography__list">
@@ -39,3 +38,4 @@
 		</div>
 	</div>
 </div>
+}

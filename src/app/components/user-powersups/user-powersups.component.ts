@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { AvailablePowerup } from 'src/app/shared/interfaces';
-import { UserSessionService } from 'src/app/shared/services/user-session.service';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { AvailablePowerup } from '../../shared/interfaces';
+import { UserSessionService } from '../../shared/services/user-session.service';
 
 @Component({
 	selector: 'app-user-powersups',
+	standalone: false,
 	templateUrl: './user-powersups.component.html',
-	styleUrls: ['./user-powersups.component.scss']
+	styleUrls: ['./user-powersups.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class UserPowersupsComponent implements OnInit {
 	public availablePowerups!: AvailablePowerup[];

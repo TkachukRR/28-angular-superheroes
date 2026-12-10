@@ -1,14 +1,15 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { HeroesService } from './heroes.service';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('HeroesService recent searches', () => {
 	let service: HeroesService;
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			imports: [HttpClientTestingModule],
-			providers: [HeroesService]
+			imports: [],
+			providers: [HeroesService, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 		});
 		service = TestBed.inject(HeroesService);
 	});

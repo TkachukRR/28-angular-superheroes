@@ -22,10 +22,10 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version-file: .nvmrc
           cache: npm
 
-      - run: npm ci --legacy-peer-deps
+      - run: npm ci
 
       - name: Create environment.ts from the repository secret
         env:
@@ -40,11 +40,11 @@ jobs:
       - run: npx ng build --output-path dist --base-href /superheroes/
 
       - name: Serve index.html for deep links
-        run: cp dist/index.html dist/404.html
+        run: cp dist/browser/index.html dist/browser/404.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist/browser
 
   deploy:
     needs: build

@@ -11,7 +11,7 @@
 				placeholder="Enter hero name"
 				formControlName="searchInput"
 				class="search__input" />
-			<button [disabled]="searchForm.get('searchInput')?.invalid" type="submit" class="search__submit">
+			<button [disabled]="$safeNavigationMigration(searchForm.get('searchInput')?.invalid)" type="submit" class="search__submit">
 				<svg
 					id="Слой_1"
 					enable-background="new 0 0 40 40"
@@ -37,35 +37,34 @@
 			</button>
 		</form>
 		<div class="search__validation">
-			<p *ngIf="searchForm.get('searchInput')?.errors?.['required'] && searchForm.get('searchInput')?.touched">
-				Can not be empty.
-			</p>
-			<p *ngIf="searchForm.get('searchInput')?.errors?.['pattern'] && searchForm.get('searchInput')?.touched">
-				Without spaces allowed.
-			</p>
+			@if (searchForm.get('searchInput')?.errors?.['required'] && searchForm.get('searchInput')?.touched) {
+			<p>Can not be empty.</p>
+			} @if (searchForm.get('searchInput')?.errors?.['pattern'] && searchForm.get('searchInput')?.touched) {
+			<p>Without spaces allowed.</p>
+			}
 		</div>
 
 		<ul class="search__resent">
-			<li *ngFor="let recentSearch of heroesService.getRecentSearches()">
+			@for (recentSearch of heroesService.getRecentSearches(); track recentSearch) {
+			<li>
 				<button (click)="onResentSearch(recentSearch)" type="button" class="btn">{{ recentSearch }}</button>
 			</li>
+			}
 		</ul>
-		<app-keyboard *ngIf="keyboardVisible" (displayKeyValue)="setKeyboardButtonName($event)"></app-keyboard>
+		@if (keyboardVisible) {
+		<app-keyboard (displayKeyValue)="setKeyboardButtonName($event)"></app-keyboard>
+		}
 	</div>
 	<div class="heroes">
-		<app-heroes-page
-			*ngIf="heroesService.isSuccessfulSearch && !heroesService.loading; else noResultsBlock"
-			class="heroes__board"></app-heroes-page>
-
-		<ng-template #noResultsBlock>
-			<div *ngIf="!heroesService.isSuccessfulSearch && !heroesService.loading; else loading" class="heroes__waiting">
-				<p>No results.</p>
-				<p>Waiting for successful search.</p>
-			</div>
-
-			<ng-template #loading>
-				<div class="lds-dual-ring heroes__loading"></div>
-			</ng-template>
-		</ng-template>
+		@if (heroesService.isSuccessfulSearch && !heroesService.loading) {
+		<app-heroes-page class="heroes__board"></app-heroes-page>
+		} @else { @if (!heroesService.isSuccessfulSearch && !heroesService.loading) {
+		<div class="heroes__waiting">
+			<p>No results.</p>
+			<p>Waiting for successful search.</p>
+		</div>
+		} @else {
+		<div class="lds-dual-ring heroes__loading"></div>
+		} }
 	</div>
 </div>

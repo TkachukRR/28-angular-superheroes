@@ -1,12 +1,14 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { HeroesService } from '../../shared/services/heroes.service';
 import { MessageService } from '../../shared/services/message.service';
 
 @Component({
 	selector: 'app-hero-search-page',
+	standalone: false,
 	templateUrl: './hero-search-page.component.html',
-	styleUrls: ['./hero-search-page.component.scss']
+	styleUrls: ['./hero-search-page.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class HeroSearchPageComponent implements OnInit {
 	public searchForm!: FormGroup;
@@ -25,8 +27,8 @@ export class HeroSearchPageComponent implements OnInit {
 		this.searchForm = new FormGroup({
 			searchInput: new FormControl('super', [Validators.required, Validators.pattern(/^[a-zA-Z]+$/)])
 		});
-    this.searchHero();
-    this.searchForm.reset();
+		this.searchHero();
+		this.searchForm.reset();
 	}
 
 	public searchHero() {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserSessionService } from '../../shared/services/user-session.service';
 import { FightHistory, Hero, SortedFights } from '../../shared/interfaces';
@@ -6,8 +6,10 @@ import { SortProperty } from './user-battles-sort-property.enum';
 
 @Component({
 	selector: 'app-user-battles-history',
+	standalone: false,
 	templateUrl: './user-battles-history.component.html',
-	styleUrls: ['./user-battles-history.component.scss']
+	styleUrls: ['./user-battles-history.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class UserBattlesHistoryComponent implements OnInit {
 	public favourites!: Hero[];

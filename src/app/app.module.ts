@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { MainLayoutComponent } from './shared/components/main-layout/main-layout.component';
@@ -29,6 +29,7 @@ import { FighterComponent } from './components/fighter/fighter.component';
 import { TimerComponent } from './components/timer/timer.component';
 
 @NgModule({
+	imports: [BrowserModule, AppRoutingModule, FormsModule, ReactiveFormsModule],
 	declarations: [
 		AppComponent,
 		MainLayoutComponent,
@@ -50,8 +51,13 @@ import { TimerComponent } from './components/timer/timer.component';
 		FighterComponent,
 		TimerComponent
 	],
-	imports: [BrowserModule, AppRoutingModule, FormsModule, ReactiveFormsModule, HttpClientModule],
-	providers: [LocalStorageService, AuthService, MessageService, HeroesService],
+	providers: [
+		LocalStorageService,
+		AuthService,
+		MessageService,
+		HeroesService,
+		provideHttpClient(withXhr(), withInterceptorsFromDi())
+	],
 	bootstrap: [AppComponent]
 })
 export class AppModule {}
