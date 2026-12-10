@@ -46,7 +46,7 @@ const templateRules = {
 
 export default tseslint.config(
 	{
-		ignores: ['.prettierrc.js', '.angular/**', 'coverage/**', 'dist/**', 'node_modules/**', '**/*.d.ts']
+		ignores: ['.prettierrc.js', '.pa11yci.cjs', '.angular/**', 'coverage/**', 'dist/**', 'node_modules/**', '**/*.d.ts']
 	},
 	js.configs.recommended,
 	...tseslint.configs.recommended,
