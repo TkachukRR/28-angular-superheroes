@@ -1,15 +1,15 @@
 @if (availablePowerups().length) {
-<ul class="powerups__list">
-	@for (powerup of availablePowerups(); track powerup.powerName + powerup.title) {
-	<li class="powerups__item">
-		<h5 class="powerup__title">Title: {{ powerup.title }}</h5>
-		<div class="powerup__power">
-			Add to {{ powerup.powerName }} <span> +{{ powerup.addPowerfull }}</span>
-		</div>
-		<div class="powerup__left">Uses left: {{ powerup.quantity }}</div>
-	</li>
-	}
-</ul>
+	<ul class="powerups__list">
+		@for (powerup of availablePowerups(); track powerup.powerName + powerup.title) {
+			<li class="powerups__item">
+				<h5 class="powerup__title">Title: {{ powerup.title }}</h5>
+				<div class="powerup__power">
+					Add to {{ powerup.powerName }} <span> +{{ powerup.addPowerfull }}</span>
+				</div>
+				<div class="powerup__left">Uses left: {{ powerup.quantity }}</div>
+			</li>
+		}
+	</ul>
 } @else {
-<div>You don't have available power ups.</div>
+	<div>You don't have available power ups.</div>
 }

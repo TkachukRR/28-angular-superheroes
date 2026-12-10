@@ -9,8 +9,9 @@
 		"test": "ng test",
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
-		"prettier:check": "prettier --check ./src/app",
-		"prettier:fix": "prettier --write ./src/app"
+		"format": "prettier --write \"src/**/*.{ts,html,scss,json}\" \"*.{json,mjs,js}\" \".github/**/*.yml\"",
+		"format:check": "prettier --check \"src/**/*.{ts,html,scss,json}\" \"*.{json,mjs,js}\" \".github/**/*.yml\"",
+		"prepare": "husky"
 	},
 	"private": true,
 	"engines": {
@@ -37,14 +38,18 @@
 		"@angular/build": "^22.3.1",
 		"@angular/cli": "~22.3.1",
 		"@angular/compiler-cli": "^22.3.3",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
 		"@eslint/js": "^10.0.1",
 		"@vitest/coverage-v8": "^5.1.2",
 		"eslint": "^10.16.0",
 		"eslint-config-prettier": "^10.2.0",
+		"husky": "^9.1.7",
 		"istanbul-lib-instrument": "^6.0.3",
 		"jsdom": "^31.0.1",
-		"prettier": "^2.6.2",
-		"prettier-plugin-organize-attributes": "^0.0.5",
+		"lint-staged": "^17.7.0",
+		"prettier": "^3.10.2",
+		"prettier-plugin-organize-attributes": "^1.0.0",
 		"typescript": "~6.0.3",
 		"typescript-eslint": "^8.75.0",
 		"vitest": "^5.0.0"

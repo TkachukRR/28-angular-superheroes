@@ -38,33 +38,36 @@
 		</form>
 		<div class="search__validation">
 			@if (searchForm.get('searchInput')?.errors?.['required'] && searchForm.get('searchInput')?.touched) {
-			<p>Can not be empty.</p>
-			} @if (searchForm.get('searchInput')?.errors?.['pattern'] && searchForm.get('searchInput')?.touched) {
-			<p>Without spaces allowed.</p>
+				<p>Can not be empty.</p>
+			}
+			@if (searchForm.get('searchInput')?.errors?.['pattern'] && searchForm.get('searchInput')?.touched) {
+				<p>Without spaces allowed.</p>
 			}
 		</div>
 
 		<ul class="search__resent">
 			@for (recentSearch of heroesService.getRecentSearches(); track recentSearch) {
-			<li>
-				<button (click)="onResentSearch(recentSearch)" type="button" class="btn">{{ recentSearch }}</button>
-			</li>
+				<li>
+					<button (click)="onResentSearch(recentSearch)" type="button" class="btn">{{ recentSearch }}</button>
+				</li>
 			}
 		</ul>
 		@if (keyboardVisible) {
-		<app-keyboard (displayKeyValue)="setKeyboardButtonName($event)"></app-keyboard>
+			<app-keyboard (displayKeyValue)="setKeyboardButtonName($event)"></app-keyboard>
 		}
 	</div>
 	<div class="heroes">
 		@if (heroesService.isSuccessfulSearch() && !heroesService.loading()) {
-		<app-heroes-page class="heroes__board"></app-heroes-page>
-		} @else { @if (!heroesService.isSuccessfulSearch() && !heroesService.loading()) {
-		<div class="heroes__waiting">
-			<p>No results.</p>
-			<p>Waiting for successful search.</p>
-		</div>
+			<app-heroes-page class="heroes__board"></app-heroes-page>
 		} @else {
-		<div class="lds-dual-ring heroes__loading"></div>
-		} }
+			@if (!heroesService.isSuccessfulSearch() && !heroesService.loading()) {
+				<div class="heroes__waiting">
+					<p>No results.</p>
+					<p>Waiting for successful search.</p>
+				</div>
+			} @else {
+				<div class="lds-dual-ring heroes__loading"></div>
+			}
+		}
 	</div>
 </div>

@@ -73,7 +73,7 @@ export class UserSessionService {
 							quantity: newPowerup.quantity,
 							title: newPowerup.title
 						}
-				  ];
+					];
 
 			return { ...user, powerUps };
 		});

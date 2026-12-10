@@ -8,11 +8,8 @@ module.exports = {
 	bracketSameLine: true,
 	bracketSpacing: true,
 	arrowParens: 'avoid',
-	endOfLine: 'auto',
-	plugins: [
-		// https://github.com/prettier/prettier-vscode/issues/2259#issuecomment-952950119
-		require.resolve('prettier-plugin-organize-attributes')
-	],
+	endOfLine: 'lf',
+	plugins: ['prettier-plugin-organize-attributes'],
 	attributeGroups: [
 		// prettier-plugin-organize-attribute
 		'$ANGULAR_STRUCTURAL_DIRECTIVE',
@@ -28,44 +25,44 @@ module.exports = {
 	],
 	overrides: [
 		{
-			files: [ '*.js', '*.ts' ],
+			files: ['*.js', '*.ts'],
 			options: { parser: 'typescript' }
 		},
 		{
-			files: [ '*.json', '.prettierrc', '.stylelintrc' ],
+			files: ['*.json', '.prettierrc', '.stylelintrc'],
 			options: { parser: 'json' }
 		},
 		{
-			files: [ 'package.json', 'ng-package.json' ],
+			files: ['package.json', 'ng-package.json'],
 			options: { parser: 'json-stringify' }
 		},
 		{
-			files: [ '*.less' ],
+			files: ['*.less'],
 			options: { parser: 'less' }
 		},
 		{
-			files: [ '*.scss' ],
+			files: ['*.scss'],
 			options: { parser: 'scss' }
 		},
 		{
-			files: [ '*.component.html', '*.template.html' ],
+			files: ['*.component.html', '*.template.html'],
 			options: { parser: 'angular' }
 		},
 		{
-			files: [ '*.svg' ],
+			files: ['*.svg'],
 			options: { parser: 'xml' }
 		},
 		{
 			// @prettier/plugin-xml
-			files: [ '*.xml' ],
+			files: ['*.xml'],
 			options: { parser: 'xml' }
 		},
 		{
-			files: [ '*.yml', '*.yaml' ],
+			files: ['*.yml', '*.yaml'],
 			options: { parser: 'yaml', tabWidth: 2 }
 		},
 		{
-			files: [ '*.md' ],
+			files: ['*.md'],
 			options: { parser: 'markdown', tabWidth: 2 }
 		}
 	]
