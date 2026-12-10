@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Hero } from '../interfaces';
 import { environment } from '../../../environments/environment';
@@ -16,40 +16,68 @@ export interface HeroesErrorResponse {
 	error: string;
 }
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class HeroesService {
-	public heroes!: Array<Hero>;
-	public isSuccessfulSearch = false;
-	public loading = false;
-	public recentSearches: string[] = [];
+	private readonly http = inject(HttpClient);
 
-	constructor(private http: HttpClient) {}
+	// Signals, so OnPush/zoneless views update when an HTTP response arrives.
+	public readonly heroes = signal<Hero[]>([]);
+	public readonly isSuccessfulSearch = signal(false);
+	public readonly loading = signal(false);
+	public readonly recentSearches = signal<string[]>([]);
 
 	public getByName(name: string) {
-		this.loading = true;
-
 		return this.http.get<HeroesSuccessResponse | HeroesErrorResponse>(`${API_URL}/search/${name}`);
 	}
 
 	public getById(id: number) {
-		this.loading = true;
-
 		return this.http.get<Hero | HeroesErrorResponse>(`${API_URL}/${id}`);
 	}
 
+	/**
+	 * Searches heroes by name and stores the result.
+	 * `onlyStartingWith` keeps heroes whose name starts with the given letter (on-screen keyboard).
+	 * Resolves to `false` when nothing was found.
+	 */
+	public search(name: string, onlyStartingWith?: string): Promise<boolean> {
+		this.loading.set(true);
+
+		return new Promise(resolve => {
+			this.getByName(name).subscribe({
+				next: response => {
+					this.loading.set(false);
+					if (response.response === 'success') {
+						const heroes = onlyStartingWith
+							? response.results.filter(hero => hero.name.startsWith(onlyStartingWith))
+							: response.results;
+						this.heroes.set(heroes);
+						this.isSuccessfulSearch.set(true);
+						if (!onlyStartingWith) {
+							this.addRecentSearch(response['results-for']);
+						}
+						resolve(true);
+
+						return;
+					}
+					this.heroes.set([]);
+					this.isSuccessfulSearch.set(false);
+					resolve(false);
+				},
+				error: () => {
+					this.loading.set(false);
+					this.heroes.set([]);
+					this.isSuccessfulSearch.set(false);
+					resolve(false);
+				}
+			});
+		});
+	}
+
 	public getRecentSearches(): string[] {
-		return this.recentSearches;
+		return this.recentSearches();
 	}
 
 	public addRecentSearch(recentSearch: string): void {
-		if (this.recentSearches.includes(recentSearch)) {
-			this.recentSearches = this.recentSearches.filter((search: string) => search !== recentSearch);
-		}
-
-		if (this.recentSearches.length > 4) {
-			this.recentSearches.shift();
-		}
-
-		this.recentSearches = [...this.recentSearches, recentSearch];
+		this.recentSearches.update(searches => [...searches.filter(search => search !== recentSearch), recentSearch].slice(-5));
 	}
 }

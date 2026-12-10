@@ -56,9 +56,9 @@
 		}
 	</div>
 	<div class="heroes">
-		@if (heroesService.isSuccessfulSearch && !heroesService.loading) {
+		@if (heroesService.isSuccessfulSearch() && !heroesService.loading()) {
 		<app-heroes-page class="heroes__board"></app-heroes-page>
-		} @else { @if (!heroesService.isSuccessfulSearch && !heroesService.loading) {
+		} @else { @if (!heroesService.isSuccessfulSearch() && !heroesService.loading()) {
 		<div class="heroes__waiting">
 			<p>No results.</p>
 			<p>Waiting for successful search.</p>

@@ -1,18 +1,7 @@
-import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
-import { Injectable } from '@angular/core';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from './auth.service';
 
-@Injectable({ providedIn: 'root' })
-export class AuthGuard {
-	constructor(private authService: AuthService, private router: Router) {}
-
-	public canActivate(): Observable<boolean> | Promise<boolean> | boolean {
-		if (this.authService.checkAuthenticated()) {
-			return true;
-		}
-		void this.router.navigate(['login']);
-
-		return false;
-	}
-}
+/** Lets signed-in users through, sends everyone else to /login. */
+export const authGuard: CanActivateFn = () =>
+	inject(AuthService).checkAuthenticated() || inject(Router).createUrlTree(['/login']);

@@ -1,4 +1,4 @@
-@if (!loading) {
+@if (hero(); as hero) {
 <div class="hero">
 	<div class="hero__avater">
 		<img [src]="hero.image.url" alt="{{ hero.name }}" />

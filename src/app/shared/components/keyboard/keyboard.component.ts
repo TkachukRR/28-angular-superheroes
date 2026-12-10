@@ -1,20 +1,19 @@
-import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject, output } from '@angular/core';
 import { HeroesService } from '../../services/heroes.service';
 import { MessageService } from '../../services/message.service';
-import { Hero } from '../../interfaces';
 
 @Component({
 	selector: 'app-keyboard',
-	standalone: false,
 	templateUrl: './keyboard.component.html',
 	styleUrls: ['./keyboard.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class KeyboardComponent implements OnInit {
-	public keys: string[] = [];
-	@Output() public readonly displayKeyValue: EventEmitter<string> = new EventEmitter<string>();
+	private hero = inject(HeroesService);
+	private message = inject(MessageService);
 
-	constructor(private hero: HeroesService, private message: MessageService) {}
+	public keys: string[] = [];
+	public readonly displayKeyValue = output<string>();
 
 	public ngOnInit() {
 		this.generateKeyboardKeys();
@@ -28,17 +27,8 @@ export class KeyboardComponent implements OnInit {
 
 	public searchHeroByFirstLetter(key: string) {
 		this.displayKeyValue.emit(key);
-		this.hero.getByName(key).subscribe(response => {
-			this.hero.loading = false;
-
-			if (response.response === 'success') {
-				this.hero.isSuccessfulSearch = true;
-				this.hero.heroes = response.results.filter((hero: Hero) => hero.name.startsWith(key));
-			}
-
-			if (response.response === 'error') {
-				this.hero.isSuccessfulSearch = false;
-				this.hero.heroes = [];
+		void this.hero.search(key, key).then(found => {
+			if (!found) {
 				this.message.warning('No someone hero`s name includes yor search');
 			}
 		});

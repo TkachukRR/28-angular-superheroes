@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, signal, inject } from '@angular/core';
 import { Hero, AvailablePowerup } from '../../shared/interfaces';
 import { PowerupsNames, PowerupsTitles } from '../../shared/powersups.enums';
 import { HeroesService } from '../../shared/services/heroes.service';
@@ -14,51 +14,55 @@ import {
 	MIN_HERO_RANDOM_POWER,
 	MIN_OPPONENT_RANDOM_POWER
 } from './battle-page.constants';
+import { FighterComponent } from '../fighter/fighter.component';
+import { TimerComponent } from '../timer/timer.component';
+import { UpperCasePipe } from '@angular/common';
 
 @Component({
 	selector: 'app-battle-page',
-	standalone: false,
+	imports: [FighterComponent, TimerComponent, UpperCasePipe],
 	templateUrl: './battle-page.component.html',
 	styleUrls: ['./battle-page.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BattlePageComponent implements OnInit {
-	public hero!: Hero;
-	public opponent!: Hero;
-	public loadedHeroInfo = false;
-	public loadedOpponentInfo = false;
-	public powerups!: AvailablePowerup[];
-	public showTimer = false;
-	public winner!: Hero;
-	public showWinneer = false;
-	public gotPowerups: string[] = [];
+	private userSession = inject(UserSessionService);
+	private heroesService = inject(HeroesService);
+	private number = inject(RandomNumberService);
+	private localStorageService = inject(LocalStorageService);
 
-	constructor(
-		private userSession: UserSessionService,
-		private heroesService: HeroesService,
-		private number: RandomNumberService,
-		private localStorageService: LocalStorageService
-	) {}
+	public readonly hero = signal<Hero | undefined>(undefined);
+	public readonly opponent = signal<Hero | undefined>(undefined);
+	public readonly fightersLoaded = computed(() => !!this.hero() && !!this.opponent());
+	public readonly powerups = computed(() => this.userSession.getPowerups());
+	public readonly showTimer = signal(false);
+	public readonly winner = signal<Hero | undefined>(undefined);
+	public readonly showWinner = signal(false);
+	public readonly gotPowerups = signal<string[]>([]);
 
 	public ngOnInit(): void {
 		this.setHero();
 		this.setOpponent();
-		this.setPowerups();
 	}
 
 	public fight() {
-		const heroPower = this.calculatePower(this.hero);
-		const opponentPower = this.calculatePower(this.opponent);
+		const hero = this.hero();
+		const opponent = this.opponent();
+		if (!hero || !opponent) {
+			return;
+		}
+		const heroPower = this.calculatePower(hero);
+		const opponentPower = this.calculatePower(opponent);
 
 		const randomHeroPower = this.number.getRandomNumber(MIN_HERO_RANDOM_POWER, MAX_HERO_RANDOM_POWER);
 		const randomOpponentPower = this.number.getRandomNumber(MIN_OPPONENT_RANDOM_POWER, MAX_OPPONENT_RANDOM_POWER);
 
 		const totalHeroPower = heroPower + randomHeroPower;
 		const totalOpponentPower = opponentPower + randomOpponentPower;
-		this.showTimer = true;
+		this.showTimer.set(true);
 
 		if (totalHeroPower > totalOpponentPower) {
-			this.winner = this.hero;
+			this.winner.set(hero);
 
 			const winnerGetsPowerupsQuantity = this.number.getRandomNumber(0, MAX_POWERUPS_WINNER_GETS);
 			const getRandomPowerup = () => {
@@ -75,45 +79,37 @@ export class BattlePageComponent implements OnInit {
 
 			for (let i = 0; i < winnerGetsPowerupsQuantity; i++) {
 				const randomPowerup = getRandomPowerup();
-				this.gotPowerups.push(randomPowerup.title);
+				this.gotPowerups.update(titles => [...titles, randomPowerup.title]);
 				this.userSession.addPowerup(randomPowerup as AvailablePowerup);
 			}
-			this.userSession.addToFights(this.hero.id, this.opponent.name, 'true');
+			this.userSession.addToFights(hero.id, opponent.name, 'true');
 			this.localStorageService.updateRegisteredUserByEmail(this.userSession.getActiveUser());
 		}
 
 		if (totalHeroPower < totalOpponentPower) {
-			this.winner = this.opponent;
-			this.userSession.addToFights(this.hero.id, this.opponent.name, 'false');
+			this.winner.set(opponent);
+			this.userSession.addToFights(hero.id, opponent.name, 'false');
 			this.localStorageService.updateRegisteredUserByEmail(this.userSession.getActiveUser());
 		}
 	}
 
 	public addPower(powerupName: PowerupsNames) {
-		this.hero.powerstats[powerupName] = `${+this.hero.powerstats[powerupName] + 10}`;
-		this.userSession.getPowerups().map(powerup => {
-			if (powerup.powerName === powerupName) {
-				powerup.quantity--;
-			}
-
-			this.userSession.checkPowerups();
-		});
+		this.hero.update(hero =>
+			hero ? { ...hero, powerstats: { ...hero.powerstats, [powerupName]: `${+hero.powerstats[powerupName] + 10}` } } : hero
+		);
+		this.userSession.usePowerup(powerupName);
+		this.localStorageService.updateRegisteredUserByEmail(this.userSession.getActiveUser());
 	}
 
 	public onTimerFinished() {
-		this.showTimer = false;
-		this.showWinneer = true;
+		this.showTimer.set(false);
+		this.showWinner.set(true);
 	}
 
 	private setHero() {
 		this.heroesService.getById(+this.userSession.getSelectedHero()).subscribe(response => {
-			this.heroesService.loading = false;
-
 			if (response.response === 'success') {
-				this.heroesService.isSuccessfulSearch = true;
-				console.log(response);
-				this.hero = response;
-				this.loadedHeroInfo = true;
+				this.hero.set(response);
 			}
 		});
 	}
@@ -121,26 +117,17 @@ export class BattlePageComponent implements OnInit {
 	private setOpponent() {
 		const randomOpponentId = this.number.getRandomNumber(MIN_HERO_ID, MAX_HERO_ID);
 
-		this.loadedOpponentInfo = false;
 		this.heroesService.getById(randomOpponentId).subscribe(response => {
-			this.heroesService.loading = false;
-
 			if (response.response === 'success') {
-				this.heroesService.isSuccessfulSearch = true;
 				const powerstatKeys = Object.values(PowerupsNames);
 				powerstatKeys.map(key => {
 					if (response.powerstats[key] === 'null') {
 						response.powerstats[key] = '0';
 					}
 				});
-				this.opponent = response;
-				this.loadedOpponentInfo = true;
+				this.opponent.set(response);
 			}
 		});
-	}
-
-	private setPowerups() {
-		this.powerups = this.userSession.getPowerups();
 	}
 
 	private calculatePower(figter: Hero): number {

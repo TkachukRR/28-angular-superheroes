@@ -1,15 +1,16 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { AuthService } from '../../shared/services/auth.service';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
 	selector: 'app-user-page',
-	standalone: false,
+	imports: [RouterLink, RouterOutlet],
 	templateUrl: './user-page.component.html',
 	styleUrls: ['./user-page.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UserPageComponent {
-	constructor(private auth: AuthService) {}
+	private auth = inject(AuthService);
 
 	public logout() {
 		this.auth.logout();

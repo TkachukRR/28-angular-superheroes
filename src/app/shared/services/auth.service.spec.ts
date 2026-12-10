@@ -1,3 +1,4 @@
+import { TestBed } from '@angular/core/testing';
 import { ActiveUser } from '../interfaces';
 import { AuthService } from './auth.service';
 import { LocalStorageService } from './localStorage.service';
@@ -10,9 +11,9 @@ describe('AuthService', () => {
 	let session: ActiveUser;
 
 	beforeEach(() => {
-		storage = new LocalStorageService();
-		message = new MessageService();
-		auth = new AuthService(storage, message);
+		auth = TestBed.inject(AuthService);
+		storage = TestBed.inject(LocalStorageService);
+		message = TestBed.inject(MessageService);
 		vi.spyOn(storage, 'getUserSession').mockImplementation(() => session);
 		vi.spyOn(storage, 'setUserSession').mockImplementation((activeUser: ActiveUser) => (session = activeUser));
 		vi.spyOn(message, 'warning').mockReturnValue(undefined);

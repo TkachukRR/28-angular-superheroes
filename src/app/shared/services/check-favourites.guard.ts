@@ -1,22 +1,14 @@
-import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
 import { UserSessionService } from './user-session.service';
 import { MessageService } from './message.service';
 
-@Injectable({
-	providedIn: 'root'
-})
-export class CheckFavouritesGuard {
-	constructor(private userSession: UserSessionService, private router: Router, private message: MessageService) {}
-
-	public canActivate(): Observable<boolean> | Promise<boolean> | boolean {
-		if (this.userSession.getFavourites().length > 0) {
-			return true;
-		}
-		this.message.warning('Choose hero for battle.');
-		void this.router.navigate(['user', 'search']);
-
-		return false;
+/** Opens the battle page only when a hero has been chosen. */
+export const checkFavouritesGuard: CanActivateFn = () => {
+	if (inject(UserSessionService).getFavourites().length > 0) {
+		return true;
 	}
-}
+	inject(MessageService).warning('Choose hero for battle.');
+
+	return inject(Router).createUrlTree(['/user', 'search']);
+};

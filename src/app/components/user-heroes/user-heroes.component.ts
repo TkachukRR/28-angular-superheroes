@@ -1,24 +1,17 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Hero } from '../../shared/interfaces';
+import { Component, ChangeDetectionStrategy, computed, inject } from '@angular/core';
 import { UserSessionService } from '../../shared/services/user-session.service';
+import { FavouriteHeroCardComponent } from '../favourite-hero-card/favourite-hero-card.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
 	selector: 'app-user-heroes',
-	standalone: false,
+	imports: [FavouriteHeroCardComponent, RouterLink],
 	templateUrl: './user-heroes.component.html',
 	styleUrls: ['./user-heroes.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class UserHeroesComponent implements OnInit {
-	public favouriteHeroes!: Array<Hero>;
+export class UserHeroesComponent {
+	private userSession = inject(UserSessionService);
 
-	constructor(private userSession: UserSessionService) {}
-
-	public ngOnInit() {
-		this.setFavouriteHeroes();
-	}
-
-	private setFavouriteHeroes() {
-		this.favouriteHeroes = this.userSession.getFavourites();
-	}
+	public readonly favouriteHeroes = computed(() => this.userSession.getFavourites());
 }

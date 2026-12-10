@@ -1,11 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { ActiveUser } from '../interfaces';
 import { LocalStorageService } from './localStorage.service';
 import { MessageService } from './message.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AuthService {
-	constructor(private localStorageService: LocalStorageService, private message: MessageService) {}
+	private localStorageService = inject(LocalStorageService);
+	private message = inject(MessageService);
 
 	public login(userEmail: string): void {
 		const userId = this.localStorageService.getFullUserInfoByEmail(userEmail).id;
