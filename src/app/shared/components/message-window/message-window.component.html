@@ -1,4 +1,5 @@
-<div *ngIf="messageText" class="backdrop">
+@if (messageText) {
+<div class="backdrop">
 	<div
 		[ngClass]="{
 			'message-success': type === 'success',
@@ -8,3 +9,4 @@
 		{{ messageText }}
 	</div>
 </div>
+}

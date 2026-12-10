@@ -1,8 +1,8 @@
-<div *ngIf="checkIsFavourite()" [ngClass]="{ orange: checkIsSelected() }" class="card">
+@if (checkIsFavourite()) {
+<div [ngClass]="{ orange: checkIsSelected() }" class="card">
 	<div class="card__image">
 		<img [src]="hero.image.url" alt="{{ hero.name }} avatar" class="hero__avatar" />
 	</div>
-
 	<div class="card__info">
 		<h3 class="card__title hero__name">{{ hero.name }}</h3>
 		<div class="hero__stats">
@@ -11,7 +11,6 @@
 			<div>defeats: {{ defeatsQuantity }}</div>
 		</div>
 	</div>
-
 	<div class="hero__buttons">
 		<div>
 			<button
@@ -26,3 +25,4 @@
 		<button (click)="showHeroInfo(hero.name)" class="btn hero__buttons-more green">Show more</button>
 	</div>
 </div>
+}

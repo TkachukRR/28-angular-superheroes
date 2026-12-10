@@ -7,25 +7,31 @@
 				[ngClass]="{ 'form__control-invalid': loginForm.get('email')?.invalid && loginForm.get('email')?.touched }"
 				class="form__control">
 				<label for="email">
-					Email: <span *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">error</span>
+					Email: @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+					<span>error</span>
+					}
 				</label>
 
 				<input id="email" type="email" placeholder="Enter email" formControlName="email" />
 				<div class="message-error">
-					<small *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
-						<div *ngIf="loginForm.get('email')?.errors?.['required']">Can not be empty.</div>
-						<div *ngIf="loginForm.get('email')?.errors?.['email']">Isn't email.</div>
-						<div *ngIf="loginForm.get('email')?.errors?.['restrictedDomain']">
-							Supports domains: {{loginForm.get('email')?.errors?.['supportsDomains']}}.
-						</div>
-						<div *ngIf="loginForm.get('email')?.errors?.['lengthAfterAt']">
+					@if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+					<small>
+						@if (loginForm.get('email')?.errors?.['required']) {
+						<div>Can not be empty.</div>
+						} @if (loginForm.get('email')?.errors?.['email']) {
+						<div>Isn't email.</div>
+						} @if (loginForm.get('email')?.errors?.['restrictedDomain']) {
+						<div>Supports domains: {{loginForm.get('email')?.errors?.['supportsDomains']}}.</div>
+						} @if (loginForm.get('email')?.errors?.['lengthAfterAt']) {
+						<div>
 							Max length after &#64; is {{loginForm.get('email')?.errors?.['maxLength']}} symbols current length is
 							{{loginForm.get('email')?.errors?.['currentLength']}}.
 						</div>
-						<div *ngIf="loginForm.get('email')?.errors?.['dotsBeforeAt']">
-							Allowed dots before &#64; is {{loginForm.get('email')?.errors?.['allowedDotsBeforeAt']}}.
-						</div>
+						} @if (loginForm.get('email')?.errors?.['dotsBeforeAt']) {
+						<div>Allowed dots before &#64; is {{loginForm.get('email')?.errors?.['allowedDotsBeforeAt']}}.</div>
+						}
 					</small>
+					}
 				</div>
 			</div>
 
@@ -33,40 +39,54 @@
 				[ngClass]="{ 'form__control-invalid': loginForm.get('password')?.invalid && loginForm.get('password')?.touched }"
 				class="form__control">
 				<label for="password">
-					Password: <span *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">error</span>
+					Password: @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+					<span>error</span>
+					}
 				</label>
 				<input id="password" type="password" placeholder="Enter password" formControlName="password" />
 				<div class="message-error">
-					<small *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
-						<div *ngIf="loginForm.get('password')?.errors?.['required']">Can not be empty.</div>
-						<div *ngIf="loginForm.get('password')?.errors?.['minlength']">
+					@if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+					<small>
+						@if (loginForm.get('password')?.errors?.['required']) {
+						<div>Can not be empty.</div>
+						} @if (loginForm.get('password')?.errors?.['minlength']) {
+						<div>
 							Required length more than {{loginForm.get('password')?.errors?.['minlength']['requiredLength']}} symbols current
 							length {{loginForm.get('password')?.errors?.['minlength']['actualLength']}}.
 						</div>
-						<div *ngIf="loginForm.get('password')?.errors?.['pattern']">
-							One uppercase letter, one number, one special symbol. $ % . & !
-						</div>
+						} @if (loginForm.get('password')?.errors?.['pattern']) {
+						<div>One uppercase letter, one number, one special symbol. $ % . & !</div>
+						}
 					</small>
+					}
 				</div>
 			</div>
 
 			<div
 				[ngClass]="{ 'form__control-invalid': loginForm.get('name')?.invalid && loginForm.get('name')?.touched }"
 				class="form__control">
-				<div *ngIf="loginForm.get('email')?.touched && !checkRegisteredStatus()">
+				@if (loginForm.get('email')?.touched && !checkRegisteredStatus()) {
+				<div>
 					<label for="name">Name: </label>
 					<input id="name" type="text" placeholder="Enter name" formControlName="name" />
 					<div class="message-error">
-						<small *ngIf="loginForm.get('name')?.invalid && loginForm.get('name')?.touched">
-							<div *ngIf="loginForm.get('name')?.errors?.['required']">Can not be empty.</div>
-							<div *ngIf="loginForm.get('name')?.errors?.['minlength']">
+						@if (loginForm.get('name')?.invalid && loginForm.get('name')?.touched) {
+						<small>
+							@if (loginForm.get('name')?.errors?.['required']) {
+							<div>Can not be empty.</div>
+							} @if (loginForm.get('name')?.errors?.['minlength']) {
+							<div>
 								required length more than {{loginForm.get('name')?.errors?.['minlength']['requiredLength']}} symbols current
 								length {{loginForm.get('name')?.errors?.['minlength']['actualLength']}}
 							</div>
-							<div *ngIf="loginForm.get('name')?.errors?.['pattern']?.['requiredPattern']">Only kebab-case or camelCase</div>
+							} @if (loginForm.get('name')?.errors?.['pattern']?.['requiredPattern']) {
+							<div>Only kebab-case or camelCase</div>
+							}
 						</small>
+						}
 					</div>
 				</div>
+				}
 			</div>
 
 			<div class="form__buttons">
