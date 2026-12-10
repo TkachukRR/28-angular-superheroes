@@ -19,11 +19,11 @@
 							Supports domains: {{loginForm.get('email')?.errors?.['supportsDomains']}}.
 						</div>
 						<div *ngIf="loginForm.get('email')?.errors?.['lengthAfterAt']">
-							Max length after @ is {{loginForm.get('email')?.errors?.['maxLength']}} symbols current length is
+							Max length after &#64; is {{loginForm.get('email')?.errors?.['maxLength']}} symbols current length is
 							{{loginForm.get('email')?.errors?.['currentLength']}}.
 						</div>
 						<div *ngIf="loginForm.get('email')?.errors?.['dotsBeforeAt']">
-							Allowed dots before @ is {{loginForm.get('email')?.errors?.['allowedDotsBeforeAt']}}.
+							Allowed dots before &#64; is {{loginForm.get('email')?.errors?.['allowedDotsBeforeAt']}}.
 						</div>
 					</small>
 				</div>
