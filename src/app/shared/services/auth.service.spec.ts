@@ -13,19 +13,19 @@ describe('AuthService', () => {
 		storage = new LocalStorageService();
 		message = new MessageService();
 		auth = new AuthService(storage, message);
-		spyOn(storage, 'getUserSession').and.callFake(() => session);
-		spyOn(storage, 'setUserSession').and.callFake((activeUser: ActiveUser) => (session = activeUser));
-		spyOn(message, 'warning');
+		vi.spyOn(storage, 'getUserSession').mockImplementation(() => session);
+		vi.spyOn(storage, 'setUserSession').mockImplementation((activeUser: ActiveUser) => (session = activeUser));
+		vi.spyOn(message, 'warning').mockReturnValue(undefined);
 	});
 
 	it('is not authenticated without a session', () => {
 		session = {} as ActiveUser;
 
-		expect(auth.checkAuthenticated()).toBeFalse();
+		expect(auth.checkAuthenticated()).toBe(false);
 	});
 
 	it('login creates a session that expires in one hour and counts as authenticated', () => {
-		spyOn(storage, 'getFullUserInfoByEmail').and.returnValue({ id: 42 } as never);
+		vi.spyOn(storage, 'getFullUserInfoByEmail').mockReturnValue({ id: 42 } as never);
 		const before = Date.now();
 
 		auth.login('hero@mail.com');
@@ -34,22 +34,22 @@ describe('AuthService', () => {
 		const expiresIn = new Date(session.expDate).getTime() - before;
 		expect(expiresIn).toBeGreaterThanOrEqual(3600 * 1000);
 		expect(expiresIn).toBeLessThan(3600 * 1000 + 1000);
-		expect(auth.checkAuthenticated()).toBeTrue();
+		expect(auth.checkAuthenticated()).toBe(true);
 	});
 
 	it('logout resets the expiry date so the user is signed out', () => {
-		session = { userId: 1, expDate: new Date(Date.now() + 60_000) };
+		session = { userId: 1, expDate: new Date(Date.now() + 60000) };
 
 		auth.logout();
 
 		expect(new Date(session.expDate).getTime()).toBe(0);
-		expect(auth.checkAuthenticated()).toBeFalse();
+		expect(auth.checkAuthenticated()).toBe(false);
 	});
 
 	it('warns and returns false when the session has expired', () => {
 		session = { userId: 1, expDate: new Date(Date.now() - 1000) };
 
-		expect(auth.checkAuthenticated()).toBeFalse();
+		expect(auth.checkAuthenticated()).toBe(false);
 		expect(message.warning).toHaveBeenCalledWith('login again');
 	});
 });
