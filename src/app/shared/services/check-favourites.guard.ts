@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 import { Observable } from 'rxjs';
 import { UserSessionService } from './user-session.service';
 import { MessageService } from './message.service';
@@ -7,7 +7,7 @@ import { MessageService } from './message.service';
 @Injectable({
 	providedIn: 'root'
 })
-export class CheckFavouritesGuard implements CanActivate {
+export class CheckFavouritesGuard  {
 	constructor(private userSession: UserSessionService, private router: Router, private message: MessageService) {}
 
 	public canActivate(
