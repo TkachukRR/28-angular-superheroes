@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { AvailablePowerup } from 'src/app/shared/interfaces';
-import { UserSessionService } from 'src/app/shared/services/user-session.service';
+import { AvailablePowerup } from '../../shared/interfaces';
+import { UserSessionService } from '../../shared/services/user-session.service';
 
 @Component({
 	selector: 'app-user-powersups',

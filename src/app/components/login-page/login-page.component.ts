@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { PowerupsNames, PowerupsTitles } from 'src/app/shared/powersups.enums';
+import { PowerupsNames, PowerupsTitles } from '../../shared/powersups.enums';
 import { CustomValidators } from '../../shared/custom.validators';
 import { LocalStorageService } from '../../shared/services/localStorage.service';
 import { RegisteredUser } from '../../shared/interfaces';
