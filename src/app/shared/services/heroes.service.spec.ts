@@ -1,7 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { HeroesService } from './heroes.service';
 import { provideHttpClient } from '@angular/common/http';
+import { Hero } from '../interfaces';
+import { makeHero } from '../../../testing/heroes';
 
 describe('HeroesService recent searches', () => {
 	let service: HeroesService;
@@ -32,5 +34,74 @@ describe('HeroesService recent searches', () => {
 		['a', 'b', 'c', 'd', 'e', 'f', 'g'].forEach(search => service.addRecentSearch(search));
 
 		expect(service.getRecentSearches()).toEqual(['c', 'd', 'e', 'f', 'g']);
+	});
+});
+
+describe('HeroesService search', () => {
+	let service: HeroesService;
+	let http: HttpTestingController;
+
+	beforeEach(() => {
+		TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+		service = TestBed.inject(HeroesService);
+		http = TestBed.inject(HttpTestingController);
+	});
+
+	afterEach(() => http.verify());
+
+	it('stores the heroes, clears loading and remembers the search', async () => {
+		const result = service.search('bat');
+		expect(service.loading()).toBe(true);
+
+		http
+			.expectOne(request => request.url.endsWith('/search/bat'))
+			.flush({ response: 'success', 'results-for': 'bat', results: [makeHero(1, 'Batman'), makeHero(2, 'Batgirl')] });
+
+		expect(await result).toBe(true);
+		expect(service.loading()).toBe(false);
+		expect(service.isSuccessfulSearch()).toBe(true);
+		expect(service.heroes().map(hero => hero.name)).toEqual(['Batman', 'Batgirl']);
+		expect(service.getRecentSearches()).toEqual(['bat']);
+	});
+
+	it('keyboard search keeps only names that start with the letter and is not remembered', async () => {
+		const result = service.search('B', 'B');
+		http
+			.expectOne(request => request.url.endsWith('/search/B'))
+			.flush({ response: 'success', 'results-for': 'B', results: [makeHero(1, 'Batman'), makeHero(2, 'Abomination')] });
+
+		expect(await result).toBe(true);
+		expect(service.heroes().map(hero => hero.name)).toEqual(['Batman']);
+		expect(service.getRecentSearches()).toEqual([]);
+	});
+
+	it('clears the heroes when the API answers with an error', async () => {
+		service.heroes.set([makeHero(1, 'Batman')]);
+		const result = service.search('zzz');
+		http
+			.expectOne(request => request.url.endsWith('/search/zzz'))
+			.flush({ response: 'error', error: 'character with given name not found' });
+
+		expect(await result).toBe(false);
+		expect(service.heroes()).toEqual([]);
+		expect(service.isSuccessfulSearch()).toBe(false);
+		expect(service.loading()).toBe(false);
+	});
+
+	it('clears the heroes when the request fails', async () => {
+		const result = service.search('bat');
+		http.expectOne(request => request.url.endsWith('/search/bat')).flush('', { status: 500, statusText: 'Server Error' });
+
+		expect(await result).toBe(false);
+		expect(service.loading()).toBe(false);
+		expect(service.isSuccessfulSearch()).toBe(false);
+	});
+
+	it('loads one hero by id', () => {
+		let name = '';
+		service.getById(70).subscribe(hero => (name = (hero as Hero).name));
+		http.expectOne(request => request.url.endsWith('/70')).flush(makeHero(70, 'Batman'));
+
+		expect(name).toBe('Batman');
 	});
 });

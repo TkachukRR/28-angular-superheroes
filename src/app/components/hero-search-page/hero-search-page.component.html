@@ -11,7 +11,11 @@
 				placeholder="Enter hero name"
 				formControlName="searchInput"
 				class="search__input" />
-			<button [disabled]="$safeNavigationMigration(searchForm.get('searchInput')?.invalid)" type="submit" class="search__submit">
+			<button
+				[disabled]="$safeNavigationMigration(searchForm.get('searchInput')?.invalid)"
+				type="submit"
+				aria-label="Search"
+				class="search__submit">
 				<svg
 					id="Слой_1"
 					enable-background="new 0 0 40 40"
