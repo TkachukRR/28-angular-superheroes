@@ -4,10 +4,10 @@ import { UserSessionService } from '../../shared/services/user-session.service';
 
 @Component({
 	selector: 'app-user-heroes',
+	standalone: false,
 	templateUrl: './user-heroes.component.html',
 	styleUrls: ['./user-heroes.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class UserHeroesComponent implements OnInit {
 	public favouriteHeroes!: Array<Hero>;

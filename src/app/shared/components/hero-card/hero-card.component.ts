@@ -6,10 +6,10 @@ import { LocalStorageService } from '../../services/localStorage.service';
 
 @Component({
 	selector: 'app-hero-card',
+	standalone: false,
 	templateUrl: './hero-card.component.html',
 	styleUrls: ['./hero-card.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class HeroCardComponent {
 	public isFavourite = false;

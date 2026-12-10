@@ -29,6 +29,7 @@ import { FighterComponent } from './components/fighter/fighter.component';
 import { TimerComponent } from './components/timer/timer.component';
 
 @NgModule({
+	imports: [BrowserModule, AppRoutingModule, FormsModule, ReactiveFormsModule],
 	declarations: [
 		AppComponent,
 		MainLayoutComponent,
@@ -50,14 +51,13 @@ import { TimerComponent } from './components/timer/timer.component';
 		FighterComponent,
 		TimerComponent
 	],
-	bootstrap: [AppComponent],
-	imports: [BrowserModule, AppRoutingModule, FormsModule, ReactiveFormsModule],
 	providers: [
 		LocalStorageService,
 		AuthService,
 		MessageService,
 		HeroesService,
 		provideHttpClient(withXhr(), withInterceptorsFromDi())
-	]
+	],
+	bootstrap: [AppComponent]
 })
 export class AppModule {}

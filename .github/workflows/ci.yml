@@ -17,20 +17,19 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version-file: .nvmrc
           cache: npm
 
-      # @angular-eslint 14 declares a peer of @angular/cli <15, so a strict install fails
-      - run: npm ci --legacy-peer-deps
+      - run: npm ci
 
       - name: Create environment.ts from the example (no API token needed to build and test)
         run: cp src/environments/environment.example.ts src/environments/environment.ts
 
       - name: Lint
-        run: npx ng lint
+        run: npm run lint
 
       - name: Build
         run: npx ng build
 
-      - name: Unit tests (headless Chrome)
-        run: npx ng test --watch=false --browsers=ChromeHeadlessCI
+      - name: Unit tests (Vitest)
+        run: npx ng test --watch=false

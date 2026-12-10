@@ -6,10 +6,10 @@ import { SortProperty } from './user-battles-sort-property.enum';
 
 @Component({
 	selector: 'app-user-battles-history',
+	standalone: false,
 	templateUrl: './user-battles-history.component.html',
 	styleUrls: ['./user-battles-history.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class UserBattlesHistoryComponent implements OnInit {
 	public favourites!: Hero[];

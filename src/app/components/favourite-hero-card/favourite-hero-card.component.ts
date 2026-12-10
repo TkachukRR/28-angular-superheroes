@@ -6,10 +6,10 @@ import { LocalStorageService } from '../../shared/services/localStorage.service'
 
 @Component({
 	selector: 'app-favourite-hero-card',
+	standalone: false,
 	templateUrl: './favourite-hero-card.component.html',
 	styleUrls: ['./favourite-hero-card.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class FavouriteHeroCardComponent implements OnInit {
 	public isFavourite = false;

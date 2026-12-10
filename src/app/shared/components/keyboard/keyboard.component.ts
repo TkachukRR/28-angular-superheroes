@@ -5,10 +5,10 @@ import { Hero } from '../../interfaces';
 
 @Component({
 	selector: 'app-keyboard',
+	standalone: false,
 	templateUrl: './keyboard.component.html',
 	styleUrls: ['./keyboard.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class KeyboardComponent implements OnInit {
 	public keys: string[] = [];

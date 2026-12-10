@@ -17,10 +17,10 @@ import {
 
 @Component({
 	selector: 'app-battle-page',
+	standalone: false,
 	templateUrl: './battle-page.component.html',
 	styleUrls: ['./battle-page.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class BattlePageComponent implements OnInit {
 	public hero!: Hero;

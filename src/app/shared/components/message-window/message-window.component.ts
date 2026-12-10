@@ -4,10 +4,10 @@ import { MessageService } from '../../services/message.service';
 
 @Component({
 	selector: 'app-message-window',
+	standalone: false,
 	templateUrl: './message-window.component.html',
 	styleUrls: ['./message-window.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class MessageWindowComponent implements OnInit, OnDestroy {
 	@Input() public showTimeMs = 2000;

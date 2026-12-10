@@ -4,10 +4,10 @@ import { UserSessionService } from '../../shared/services/user-session.service';
 
 @Component({
 	selector: 'app-user-powersups',
+	standalone: false,
 	templateUrl: './user-powersups.component.html',
 	styleUrls: ['./user-powersups.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class UserPowersupsComponent implements OnInit {
 	public availablePowerups!: AvailablePowerup[];

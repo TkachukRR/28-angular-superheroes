@@ -10,7 +10,7 @@
 				<app-fighter [fighter]="opponent"></app-fighter>
 			</div>
 			<span class="battle__span">VS</span>
-			<button (click)="fight()" class="btn button__fight">Fight</button>
+			<button (click)="fight()" type="button" class="btn button__fight">Fight</button>
 		</div>
 		@if (powerups.length) {
 		<div class="powerups">
@@ -20,7 +20,7 @@
 				<li class="powerups__item">
 					<h4>{{ powerup.title }}</h4>
 					<div>{{ powerup.powerName }} +{{ powerup.addPowerfull }}</div>
-					<button [disabled]="!powerup.quantity" (click)="addPower(powerup.powerName)" class="btn">Use</button>
+					<button [disabled]="!powerup.quantity" (click)="addPower(powerup.powerName)" type="button" class="btn">Use</button>
 					<div>Left: {{ powerup.quantity }}</div>
 				</li>
 				}

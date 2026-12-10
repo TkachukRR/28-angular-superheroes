@@ -7,12 +7,15 @@
 		"build": "ng build",
 		"watch": "ng build --watch --configuration development",
 		"test": "ng test",
-		"lint": "ng lint",
-		"lint-fix": "ng lint --fix",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
 		"prettier:check": "prettier --check ./src/app",
 		"prettier:fix": "prettier --write ./src/app"
 	},
 	"private": true,
+	"engines": {
+		"node": ">=22.22.0"
+	},
 	"dependencies": {
 		"@angular/animations": "^22.3.3",
 		"@angular/common": "^22.3.3",
@@ -35,21 +38,16 @@
 		"@angular/build": "^22.3.1",
 		"@angular/cli": "~22.3.1",
 		"@angular/compiler-cli": "^22.3.3",
-		"@typescript-eslint/eslint-plugin": "^7.2.0",
-		"@typescript-eslint/eslint-plugin-tslint": "^5.26.0",
-		"@typescript-eslint/parser": "^7.2.0",
+		"@eslint/js": "^10.0.1",
 		"@vitest/coverage-v8": "^5.1.2",
 		"eslint": "^10.16.0",
-		"eslint-plugin-import": "^2.26.0",
-		"eslint-plugin-jsdoc": "^39.3.1",
-		"eslint-plugin-no-null": "^1.0.2",
-		"eslint-plugin-prefer-arrow": "^1.2.3",
-		"eslint-plugin-unicorn": "^42.0.0",
+		"eslint-config-prettier": "^10.2.0",
 		"istanbul-lib-instrument": "^6.0.3",
 		"jsdom": "^31.0.1",
 		"prettier": "^2.6.2",
 		"prettier-plugin-organize-attributes": "^0.0.5",
 		"typescript": "~6.0.3",
+		"typescript-eslint": "^8.75.0",
 		"vitest": "^5.0.0"
 	}
 }

@@ -7,8 +7,7 @@ const API_URL = `${environment.superHeroApiUrl}/api.php/${environment.superHeroA
 
 export interface HeroesSuccessResponse {
 	response: 'success';
-	results: any;
-	// eslint-disable-next-line @typescript-eslint/naming-convention -- field name comes from the SuperHero API
+	results: Hero[];
 	'results-for': string;
 }
 

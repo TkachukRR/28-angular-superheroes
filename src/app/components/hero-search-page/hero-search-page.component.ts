@@ -5,10 +5,10 @@ import { MessageService } from '../../shared/services/message.service';
 
 @Component({
 	selector: 'app-hero-search-page',
+	standalone: false,
 	templateUrl: './hero-search-page.component.html',
 	styleUrls: ['./hero-search-page.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class HeroSearchPageComponent implements OnInit {
 	public searchForm!: FormGroup;

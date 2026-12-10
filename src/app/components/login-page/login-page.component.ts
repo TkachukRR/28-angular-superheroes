@@ -1,8 +1,6 @@
 import { AfterViewInit, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { PowerupsNames, PowerupsTitles } from '../../shared/powersups.enums';
-import { CustomValidators } from '../../shared/custom.validators';
 import { LocalStorageService } from '../../shared/services/localStorage.service';
 import { RegisteredUser } from '../../shared/interfaces';
 import { AuthService } from '../../shared/services/auth.service';
@@ -11,10 +9,10 @@ import { UserSessionService } from '../../shared/services/user-session.service';
 
 @Component({
 	selector: 'app-login-page',
+	standalone: false,
 	templateUrl: './login-page.component.html',
 	styleUrls: ['./login-page.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class LoginPageComponent implements OnInit, AfterViewInit {
 	public loginForm: FormGroup = new FormGroup({});

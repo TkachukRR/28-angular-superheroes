@@ -2,17 +2,17 @@ import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from
 
 @Component({
 	selector: 'app-timer',
+	standalone: false,
 	templateUrl: './timer.component.html',
 	styleUrls: ['./timer.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class TimerComponent implements OnInit {
 	public seconds!: number;
 	public milliseconds = 0;
 	@Output() public readonly timerFinished: EventEmitter<void> = new EventEmitter();
 
-	private timer!: any;
+	private timer?: ReturnType<typeof setInterval>;
 
 	public ngOnInit(): void {
 		this.seconds = 2;

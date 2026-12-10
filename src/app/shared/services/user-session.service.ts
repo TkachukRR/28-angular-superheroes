@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AvailablePowerup, Fight, Hero, RegisteredUser } from '../interfaces';
+import { AvailablePowerup, Hero, RegisteredUser } from '../interfaces';
 import { LocalStorageService } from './localStorage.service';
 
 @Injectable({
