@@ -7,30 +7,35 @@
 				[ngClass]="{ 'form__control-invalid': loginForm.get('email')?.invalid && loginForm.get('email')?.touched }"
 				class="form__control">
 				<label for="email">
-					Email: @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
-					<span>error</span>
+					Email:
+					@if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+						<span>error</span>
 					}
 				</label>
 
 				<input id="email" type="email" placeholder="Enter email" formControlName="email" />
 				<div class="message-error">
 					@if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
-					<small>
-						@if (loginForm.get('email')?.errors?.['required']) {
-						<div>Can not be empty.</div>
-						} @if (loginForm.get('email')?.errors?.['email']) {
-						<div>Isn't email.</div>
-						} @if (loginForm.get('email')?.errors?.['restrictedDomain']) {
-						<div>Supports domains: {{loginForm.get('email')?.errors?.['supportsDomains']}}.</div>
-						} @if (loginForm.get('email')?.errors?.['lengthAfterAt']) {
-						<div>
-							Max length after &#64; is {{loginForm.get('email')?.errors?.['maxLength']}} symbols current length is
-							{{loginForm.get('email')?.errors?.['currentLength']}}.
-						</div>
-						} @if (loginForm.get('email')?.errors?.['dotsBeforeAt']) {
-						<div>Allowed dots before &#64; is {{loginForm.get('email')?.errors?.['allowedDotsBeforeAt']}}.</div>
-						}
-					</small>
+						<small>
+							@if (loginForm.get('email')?.errors?.['required']) {
+								<div>Can not be empty.</div>
+							}
+							@if (loginForm.get('email')?.errors?.['email']) {
+								<div>Isn't email.</div>
+							}
+							@if (loginForm.get('email')?.errors?.['restrictedDomain']) {
+								<div>Supports domains: {{ loginForm.get('email')?.errors?.['supportsDomains'] }}.</div>
+							}
+							@if (loginForm.get('email')?.errors?.['lengthAfterAt']) {
+								<div>
+									Max length after &#64; is {{ loginForm.get('email')?.errors?.['maxLength'] }} symbols current length is
+									{{ loginForm.get('email')?.errors?.['currentLength'] }}.
+								</div>
+							}
+							@if (loginForm.get('email')?.errors?.['dotsBeforeAt']) {
+								<div>Allowed dots before &#64; is {{ loginForm.get('email')?.errors?.['allowedDotsBeforeAt'] }}.</div>
+							}
+						</small>
 					}
 				</div>
 			</div>
@@ -39,25 +44,28 @@
 				[ngClass]="{ 'form__control-invalid': loginForm.get('password')?.invalid && loginForm.get('password')?.touched }"
 				class="form__control">
 				<label for="password">
-					Password: @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
-					<span>error</span>
+					Password:
+					@if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+						<span>error</span>
 					}
 				</label>
 				<input id="password" type="password" placeholder="Enter password" formControlName="password" />
 				<div class="message-error">
 					@if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
-					<small>
-						@if (loginForm.get('password')?.errors?.['required']) {
-						<div>Can not be empty.</div>
-						} @if (loginForm.get('password')?.errors?.['minlength']) {
-						<div>
-							Required length more than {{loginForm.get('password')?.errors?.['minlength']['requiredLength']}} symbols current
-							length {{loginForm.get('password')?.errors?.['minlength']['actualLength']}}.
-						</div>
-						} @if (loginForm.get('password')?.errors?.['pattern']) {
-						<div>One uppercase letter, one number, one special symbol. $ % . & !</div>
-						}
-					</small>
+						<small>
+							@if (loginForm.get('password')?.errors?.['required']) {
+								<div>Can not be empty.</div>
+							}
+							@if (loginForm.get('password')?.errors?.['minlength']) {
+								<div>
+									Required length more than {{ loginForm.get('password')?.errors?.['minlength']['requiredLength'] }} symbols
+									current length {{ loginForm.get('password')?.errors?.['minlength']['actualLength'] }}.
+								</div>
+							}
+							@if (loginForm.get('password')?.errors?.['pattern']) {
+								<div>One uppercase letter, one number, one special symbol. $ % . & !</div>
+							}
+						</small>
 					}
 				</div>
 			</div>
@@ -66,26 +74,28 @@
 				[ngClass]="{ 'form__control-invalid': loginForm.get('name')?.invalid && loginForm.get('name')?.touched }"
 				class="form__control">
 				@if (loginForm.get('email')?.touched && !checkRegisteredStatus()) {
-				<div>
-					<label for="name">Name: </label>
-					<input id="name" type="text" placeholder="Enter name" formControlName="name" />
-					<div class="message-error">
-						@if (loginForm.get('name')?.invalid && loginForm.get('name')?.touched) {
-						<small>
-							@if (loginForm.get('name')?.errors?.['required']) {
-							<div>Can not be empty.</div>
-							} @if (loginForm.get('name')?.errors?.['minlength']) {
-							<div>
-								required length more than {{loginForm.get('name')?.errors?.['minlength']['requiredLength']}} symbols current
-								length {{loginForm.get('name')?.errors?.['minlength']['actualLength']}}
-							</div>
-							} @if (loginForm.get('name')?.errors?.['pattern']?.['requiredPattern']) {
-							<div>Only kebab-case or camelCase</div>
+					<div>
+						<label for="name">Name: </label>
+						<input id="name" type="text" placeholder="Enter name" formControlName="name" />
+						<div class="message-error">
+							@if (loginForm.get('name')?.invalid && loginForm.get('name')?.touched) {
+								<small>
+									@if (loginForm.get('name')?.errors?.['required']) {
+										<div>Can not be empty.</div>
+									}
+									@if (loginForm.get('name')?.errors?.['minlength']) {
+										<div>
+											required length more than {{ loginForm.get('name')?.errors?.['minlength']['requiredLength'] }} symbols
+											current length {{ loginForm.get('name')?.errors?.['minlength']['actualLength'] }}
+										</div>
+									}
+									@if (loginForm.get('name')?.errors?.['pattern']?.['requiredPattern']) {
+										<div>Only kebab-case or camelCase</div>
+									}
+								</small>
 							}
-						</small>
-						}
+						</div>
 					</div>
-				</div>
 				}
 			</div>
 

@@ -1,46 +1,51 @@
 @if (!showWinner()) {
-<div>
-	@if (fightersLoaded()) {
 	<div>
-		<div class="battle__fighters fighters">
-			<div class="battle__card-hero fighters__hero">
-				<app-fighter [fighter]="hero()!"></app-fighter>
-			</div>
-			<div class="battle__card-opponent fighters__opponent">
-				<app-fighter [fighter]="opponent()!"></app-fighter>
-			</div>
-			<span class="battle__span">VS</span>
-			<button (click)="fight()" type="button" class="btn button__fight">Fight</button>
-		</div>
-		@if (powerups().length) {
-		<div class="powerups">
-			<h4 class="powerups__title">Powerups:</h4>
-			<ul class="powerups__list">
-				@for (powerup of powerups(); track powerup.powerName + powerup.title) {
-				<li class="powerups__item">
-					<h4>{{ powerup.title }}</h4>
-					<div>{{ powerup.powerName }} +{{ powerup.addPowerfull }}</div>
-					<button [disabled]="!powerup.quantity" (click)="addPower(powerup.powerName)" type="button" class="btn">Use</button>
-					<div>Left: {{ powerup.quantity }}</div>
-				</li>
+		@if (fightersLoaded()) {
+			<div>
+				<div class="battle__fighters fighters">
+					<div class="battle__card-hero fighters__hero">
+						<app-fighter [fighter]="hero()!"></app-fighter>
+					</div>
+					<div class="battle__card-opponent fighters__opponent">
+						<app-fighter [fighter]="opponent()!"></app-fighter>
+					</div>
+					<span class="battle__span">VS</span>
+					<button (click)="fight()" type="button" class="btn button__fight">Fight</button>
+				</div>
+				@if (powerups().length) {
+					<div class="powerups">
+						<h4 class="powerups__title">Powerups:</h4>
+						<ul class="powerups__list">
+							@for (powerup of powerups(); track powerup.powerName + powerup.title) {
+								<li class="powerups__item">
+									<h4>{{ powerup.title }}</h4>
+									<div>{{ powerup.powerName }} +{{ powerup.addPowerfull }}</div>
+									<button [disabled]="!powerup.quantity" (click)="addPower(powerup.powerName)" type="button" class="btn">
+										Use
+									</button>
+									<div>Left: {{ powerup.quantity }}</div>
+								</li>
+							}
+						</ul>
+					</div>
 				}
-			</ul>
-		</div>
+			</div>
+		} @else {
+			<div class="lds-dual-ring loading"></div>
 		}
 	</div>
-	} @else {
-	<div class="lds-dual-ring loading"></div>
-	}
-</div>
-} @if (showTimer()) {
-<app-timer (timerFinished)="onTimerFinished()"></app-timer>
-} @if (showWinner()) {
-<div class="winner">
-	<h2 class="winner__name">{{ winner()?.name ?? 'Tie' | uppercase }} WIN</h2>
-	@if (winner(); as winner) {
-	<img [src]="winner.image.url" alt="{{ winner.name }}" class="winner__avatar" />
-	} @if (gotPowerups().length) {
-	<p class="winner__powerups">added powerups: {{ gotPowerups().toString() }}</p>
-	}
-</div>
+}
+@if (showTimer()) {
+	<app-timer (timerFinished)="onTimerFinished()"></app-timer>
+}
+@if (showWinner()) {
+	<div class="winner">
+		<h2 class="winner__name">{{ winner()?.name ?? 'Tie' | uppercase }} WIN</h2>
+		@if (winner(); as winner) {
+			<img [src]="winner.image.url" alt="{{ winner.name }}" class="winner__avatar" />
+		}
+		@if (gotPowerups().length) {
+			<p class="winner__powerups">added powerups: {{ gotPowerups().toString() }}</p>
+		}
+	</div>
 }
