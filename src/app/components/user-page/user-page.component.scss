@@ -24,3 +24,12 @@
 		background-color: #fd7c1a;
 	}
 }
+
+// On narrow screens the absolute buttons covered the search input.
+@media (max-width: 768px) {
+	.user {
+		position: static;
+		justify-content: flex-end;
+		margin-bottom: 12px;
+	}
+}
