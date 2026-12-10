@@ -1,10 +1,13 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { HeaderComponent } from './components/header/header.component';
+import { MainLayoutComponent } from './shared/components/main-layout/main-layout.component';
+import { MessageWindowComponent } from './shared/components/message-window/message-window.component';
 
 @Component({
 	selector: 'app-root',
-	standalone: false,
+	imports: [HeaderComponent, MainLayoutComponent, MessageWindowComponent],
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {}

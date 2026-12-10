@@ -1,24 +1,14 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { AvailablePowerup } from '../../shared/interfaces';
+import { Component, ChangeDetectionStrategy, computed, inject } from '@angular/core';
 import { UserSessionService } from '../../shared/services/user-session.service';
 
 @Component({
 	selector: 'app-user-powersups',
-	standalone: false,
 	templateUrl: './user-powersups.component.html',
 	styleUrls: ['./user-powersups.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class UserPowersupsComponent implements OnInit {
-	public availablePowerups!: AvailablePowerup[];
+export class UserPowersupsComponent {
+	private userService = inject(UserSessionService);
 
-	constructor(private userService: UserSessionService) {}
-
-	public ngOnInit(): void {
-		this.setAvailablePowerups();
-	}
-
-	public setAvailablePowerups(): void {
-		this.availablePowerups = this.userService.getPowerups();
-	}
+	public readonly availablePowerups = computed(() => this.userService.getPowerups());
 }

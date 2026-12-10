@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ActiveUser, RegisteredUser } from '../interfaces';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class LocalStorageService {
 	public getRegisteredUsers(): Array<RegisteredUser> | [] {
 		const registeredUsers = localStorage.getItem('registeredUsers');

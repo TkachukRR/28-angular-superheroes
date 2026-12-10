@@ -1,38 +1,34 @@
-import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NgClass } from '@angular/common';
 import { MessageService } from '../../services/message.service';
 
 @Component({
 	selector: 'app-message-window',
-	standalone: false,
+	imports: [NgClass],
 	templateUrl: './message-window.component.html',
 	styleUrls: ['./message-window.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class MessageWindowComponent implements OnInit, OnDestroy {
-	@Input() public showTimeMs = 2000;
+export class MessageWindowComponent {
+	public readonly showTimeMs = input(2000);
 
-	public messageText = '';
-	public type = 'warning';
-	public windowSubscription!: Subscription;
+	public readonly messageText = signal('');
+	public readonly type = signal<'success' | 'warning'>('warning');
 
-	constructor(private messageService: MessageService) {}
+	private hideTimeout?: ReturnType<typeof setTimeout>;
 
-	public ngOnInit() {
-		this.windowSubscription = this.messageService.messageWindow$.subscribe(messageWindow => {
-			this.messageText = messageWindow.messageText;
-			this.type = messageWindow.type;
+	constructor() {
+		inject(DestroyRef).onDestroy(() => clearTimeout(this.hideTimeout));
+		inject(MessageService)
+			.messageWindow$.pipe(takeUntilDestroyed())
+			.subscribe(messageWindow => {
+				this.messageText.set(messageWindow.messageText);
+				this.type.set(messageWindow.type);
 
-			const timeout = setTimeout(() => {
-				clearTimeout(timeout);
-				this.messageText = '';
-			}, this.showTimeMs);
-		});
-	}
-
-	public ngOnDestroy() {
-		if (this.windowSubscription) {
-			this.windowSubscription.unsubscribe();
-		}
+				// A new message restarts the timer, so it is not hidden early by the previous one.
+				clearTimeout(this.hideTimeout);
+				this.hideTimeout = setTimeout(() => this.messageText.set(''), this.showTimeMs());
+			});
 	}
 }

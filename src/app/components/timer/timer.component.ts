@@ -1,37 +1,42 @@
-import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, output, signal } from '@angular/core';
 
 @Component({
 	selector: 'app-timer',
-	standalone: false,
 	templateUrl: './timer.component.html',
 	styleUrls: ['./timer.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TimerComponent implements OnInit {
-	public seconds!: number;
-	public milliseconds = 0;
-	@Output() public readonly timerFinished: EventEmitter<void> = new EventEmitter();
+	public readonly seconds = signal(2);
+	public readonly milliseconds = signal(0);
+	public readonly timerFinished = output<void>();
 
 	private timer?: ReturnType<typeof setInterval>;
 
+	constructor() {
+		inject(DestroyRef).onDestroy(() => clearInterval(this.timer));
+	}
+
 	public ngOnInit(): void {
-		this.seconds = 2;
 		this.startTimer();
 	}
 
 	public startTimer() {
 		this.timer = setInterval(() => {
-			this.milliseconds -= 10;
-			if (this.milliseconds < 0) {
-				this.seconds--;
-				this.milliseconds = 990;
+			let milliseconds = this.milliseconds() - 10;
+			let seconds = this.seconds();
+			if (milliseconds < 0) {
+				seconds--;
+				milliseconds = 990;
 			}
-			if (this.seconds < 0) {
+			if (seconds < 0) {
 				clearInterval(this.timer);
-				this.seconds = 0;
-				this.milliseconds = 0;
+				seconds = 0;
+				milliseconds = 0;
 				this.timerFinished.emit();
 			}
+			this.seconds.set(seconds);
+			this.milliseconds.set(milliseconds);
 		}, 10);
 	}
 }

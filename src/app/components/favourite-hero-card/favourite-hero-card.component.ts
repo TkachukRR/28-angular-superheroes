@@ -1,31 +1,35 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
 import { Hero } from '../../shared/interfaces';
 import { UserSessionService } from '../../shared/services/user-session.service';
 import { LocalStorageService } from '../../shared/services/localStorage.service';
+import { NgClass } from '@angular/common';
 
 @Component({
 	selector: 'app-favourite-hero-card',
-	standalone: false,
+	imports: [NgClass],
 	templateUrl: './favourite-hero-card.component.html',
 	styleUrls: ['./favourite-hero-card.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FavouriteHeroCardComponent implements OnInit {
+	private userSession = inject(UserSessionService);
+	private storageService = inject(LocalStorageService);
+	private router = inject(Router);
+
 	public isFavourite = false;
 	public isSelected = false;
 	public fightsQuantity = 0;
 	public winsQuantity = 0;
 	public defeatsQuantity = 0;
-	@Input() public hero!: Hero;
-
-	constructor(private userSession: UserSessionService, private storageService: LocalStorageService, private router: Router) {}
+	public readonly hero = input.required<Hero>();
 
 	public ngOnInit(): void {
-		if (this.hero.fights) {
-			this.fightsQuantity = this.hero.fights?.length;
-			this.winsQuantity = this.hero.fights?.filter(fight => fight.win === 'true').length;
-			this.defeatsQuantity = this.hero.fights?.filter(fight => fight.win === 'false').length;
+		const hero = this.hero();
+		if (hero.fights) {
+			this.fightsQuantity = hero.fights?.length;
+			this.winsQuantity = hero.fights?.filter(fight => fight.win === 'true').length;
+			this.defeatsQuantity = hero.fights?.filter(fight => fight.win === 'false').length;
 		}
 	}
 
@@ -35,7 +39,7 @@ export class FavouriteHeroCardComponent implements OnInit {
 	}
 
 	public setIsFavourite() {
-		this.isFavourite = this.userSession.getFavourites().some((hero: Hero) => hero.id === this.hero.id);
+		this.isFavourite = this.userSession.getFavourites().some((hero: Hero) => hero.id === this.hero().id);
 	}
 
 	public checkIsFavourite(): boolean {
@@ -49,14 +53,14 @@ export class FavouriteHeroCardComponent implements OnInit {
 		this.setIsFavourite();
 
 		if (!this.isFavourite) {
-			this.userSession.addToFavourites(this.hero);
+			this.userSession.addToFavourites(this.hero());
 		}
 		this.storageService.updateRegisteredUserByEmail(this.userSession.getActiveUser());
 		this.setIsSelected();
 	}
 
 	public setIsSelected() {
-		this.isSelected = this.userSession.getSelectedHero() === this.hero.id;
+		this.isSelected = this.userSession.getSelectedHero() === this.hero().id;
 	}
 
 	public checkIsSelected(): boolean {

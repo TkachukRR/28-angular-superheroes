@@ -1,20 +1,14 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { HeroesService } from '../../shared/services/heroes.service';
-import { Hero } from '../../shared/interfaces';
+import { HeroCardComponent } from '../../shared/components/hero-card/hero-card.component';
 
 @Component({
 	selector: 'app-heroes-page',
-	standalone: false,
+	imports: [HeroCardComponent],
 	templateUrl: './heroes-page.component.html',
 	styleUrls: ['./heroes-page.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class HeroesPageComponent implements OnInit {
-	public heroes!: Array<Hero>;
-
-	constructor(private heroesService: HeroesService) {}
-
-	public ngOnInit(): void {
-		this.heroes = this.heroesService.heroes;
-	}
+export class HeroesPageComponent {
+	public readonly heroes = inject(HeroesService).heroes;
 }

@@ -1,13 +1,14 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { Hero } from '../../shared/interfaces';
+import { UpperCasePipe } from '@angular/common';
 
 @Component({
 	selector: 'app-fighter',
-	standalone: false,
+	imports: [UpperCasePipe],
 	templateUrl: './fighter.component.html',
 	styleUrls: ['./fighter.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FighterComponent {
-	@Input() public fighter!: Hero;
+	public readonly fighter = input.required<Hero>();
 }

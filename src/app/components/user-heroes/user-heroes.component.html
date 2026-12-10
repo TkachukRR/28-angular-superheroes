@@ -1,13 +1,13 @@
 <div class="favourites">
 	<ul class="heroes__list">
-		@for (hero of favouriteHeroes; track hero) {
+		@for (hero of favouriteHeroes(); track hero.id) {
 		<li class="heroes__item">
 			<app-favourite-hero-card [hero]="hero"></app-favourite-hero-card>
 		</li>
 		}
 	</ul>
 
-	@if (favouriteHeroes.length) {
-	<a routerLink="['/user', 'search']" class="btn button__add">+</a>
+	@if (favouriteHeroes().length) {
+	<a routerLink="/user/search" class="btn button__add">+</a>
 	}
 </div>

@@ -1,31 +1,30 @@
-import { AfterViewInit, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { AfterViewInit, Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LocalStorageService } from '../../shared/services/localStorage.service';
 import { RegisteredUser } from '../../shared/interfaces';
 import { AuthService } from '../../shared/services/auth.service';
 import { MessageService } from '../../shared/services/message.service';
 import { UserSessionService } from '../../shared/services/user-session.service';
+import { NgClass } from '@angular/common';
 
 @Component({
 	selector: 'app-login-page',
-	standalone: false,
+	imports: [FormsModule, ReactiveFormsModule, NgClass],
 	templateUrl: './login-page.component.html',
 	styleUrls: ['./login-page.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoginPageComponent implements OnInit, AfterViewInit {
+	localStorageService = inject(LocalStorageService);
+	private auth = inject(AuthService);
+	private router = inject(Router);
+	private message = inject(MessageService);
+	private session = inject(UserSessionService);
+
 	public loginForm: FormGroup = new FormGroup({});
 	public submitted = false;
 	public isRegistered = false;
-
-	constructor(
-		public localStorageService: LocalStorageService,
-		private auth: AuthService,
-		private router: Router,
-		private message: MessageService,
-		private session: UserSessionService
-	) {}
 
 	public ngOnInit() {
 		this.loginForm = new FormGroup({

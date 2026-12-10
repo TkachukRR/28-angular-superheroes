@@ -1,10 +1,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
 	selector: 'app-main-layout',
-	standalone: false,
+	imports: [RouterOutlet],
 	templateUrl: './main-layout.component.html',
 	styleUrls: ['./main-layout.component.scss'],
-	changeDetection: ChangeDetectionStrategy.Eager
+	changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MainLayoutComponent {}
