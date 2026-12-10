@@ -43,3 +43,6 @@ Thumbs.db
 
 # Local API token (copy from environment.example.ts)
 /src/environments/environment.ts
+
+# Agent audit reports
+/.local
