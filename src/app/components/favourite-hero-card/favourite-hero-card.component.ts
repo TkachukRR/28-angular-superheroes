@@ -1,14 +1,15 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Hero } from '../../shared/interfaces';
 import { UserSessionService } from '../../shared/services/user-session.service';
 import { LocalStorageService } from '../../shared/services/localStorage.service';
 
 @Component({
-    selector: 'app-favourite-hero-card',
-    templateUrl: './favourite-hero-card.component.html',
-    styleUrls: ['./favourite-hero-card.component.scss'],
-    standalone: false
+	selector: 'app-favourite-hero-card',
+	templateUrl: './favourite-hero-card.component.html',
+	styleUrls: ['./favourite-hero-card.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class FavouriteHeroCardComponent implements OnInit {
 	public isFavourite = false;

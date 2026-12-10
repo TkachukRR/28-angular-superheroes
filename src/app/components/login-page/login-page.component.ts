@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PowerupsNames, PowerupsTitles } from 'src/app/shared/powersups.enums';
@@ -10,10 +10,11 @@ import { MessageService } from '../../shared/services/message.service';
 import { UserSessionService } from '../../shared/services/user-session.service';
 
 @Component({
-    selector: 'app-login-page',
-    templateUrl: './login-page.component.html',
-    styleUrls: ['./login-page.component.scss'],
-    standalone: false
+	selector: 'app-login-page',
+	templateUrl: './login-page.component.html',
+	styleUrls: ['./login-page.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class LoginPageComponent implements OnInit, AfterViewInit {
 	public loginForm: FormGroup = new FormGroup({});
@@ -49,22 +50,22 @@ export class LoginPageComponent implements OnInit, AfterViewInit {
 			])
 		});
 
-    this.registrationNewUser();
+		this.registrationNewUser();
 	}
 
-  public ngAfterViewInit(): void {
-    setTimeout(() => this.singIn(), 1000);
-  }
+	public ngAfterViewInit(): void {
+		setTimeout(() => this.singIn(), 1000);
+	}
 
 	public singIn(): void {
 		// if (this.loginForm.value['email'].invalid || this.loginForm.value['password'].invalid) {
 		// 	this.message.warning('Sign in error, invalid parameters');
-    //
+		//
 		// 	return;
 		// }
 		// if (!this.isRegistered) {
 		// 	this.message.warning('Unregistered email');
-    //
+		//
 		// 	return;
 		// }
 
@@ -83,12 +84,12 @@ export class LoginPageComponent implements OnInit, AfterViewInit {
 	public registrationNewUser(): void {
 		// if (this.loginForm.invalid) {
 		// 	this.message.warning('Registration error, invalid parameters');
-    //
+		//
 		// 	return;
 		// }
 		// if (this.isRegistered) {
 		// 	this.message.warning('This email used.');
-    //
+		//
 		// 	return;
 		// }
 

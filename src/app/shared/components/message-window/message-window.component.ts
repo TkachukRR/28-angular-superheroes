@@ -1,12 +1,13 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { MessageService } from '../../services/message.service';
 
 @Component({
-    selector: 'app-message-window',
-    templateUrl: './message-window.component.html',
-    styleUrls: ['./message-window.component.scss'],
-    standalone: false
+	selector: 'app-message-window',
+	templateUrl: './message-window.component.html',
+	styleUrls: ['./message-window.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class MessageWindowComponent implements OnInit, OnDestroy {
 	@Input() public showTimeMs = 2000;

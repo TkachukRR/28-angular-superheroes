@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Hero, AvailablePowerup } from 'src/app/shared/interfaces';
 import { PowerupsNames, PowerupsTitles } from 'src/app/shared/powersups.enums';
 import { HeroesService } from 'src/app/shared/services/heroes.service';
@@ -16,10 +16,11 @@ import {
 } from './battle-page.constants';
 
 @Component({
-    selector: 'app-battle-page',
-    templateUrl: './battle-page.component.html',
-    styleUrls: ['./battle-page.component.scss'],
-    standalone: false
+	selector: 'app-battle-page',
+	templateUrl: './battle-page.component.html',
+	styleUrls: ['./battle-page.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class BattlePageComponent implements OnInit {
 	public hero!: Hero;

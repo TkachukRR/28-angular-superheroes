@@ -1,12 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Hero } from '../../shared/interfaces';
 import { UserSessionService } from '../../shared/services/user-session.service';
 
 @Component({
-    selector: 'app-user-heroes',
-    templateUrl: './user-heroes.component.html',
-    styleUrls: ['./user-heroes.component.scss'],
-    standalone: false
+	selector: 'app-user-heroes',
+	templateUrl: './user-heroes.component.html',
+	styleUrls: ['./user-heroes.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class UserHeroesComponent implements OnInit {
 	public favouriteHeroes!: Array<Hero>;

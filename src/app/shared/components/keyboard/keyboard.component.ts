@@ -1,13 +1,14 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { HeroesService } from '../../services/heroes.service';
 import { MessageService } from '../../services/message.service';
 import { Hero } from '../../interfaces';
 
 @Component({
-    selector: 'app-keyboard',
-    templateUrl: './keyboard.component.html',
-    styleUrls: ['./keyboard.component.scss'],
-    standalone: false
+	selector: 'app-keyboard',
+	templateUrl: './keyboard.component.html',
+	styleUrls: ['./keyboard.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class KeyboardComponent implements OnInit {
 	public keys: string[] = [];

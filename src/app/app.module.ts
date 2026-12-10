@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { MainLayoutComponent } from './shared/components/main-layout/main-layout.component';
@@ -28,26 +28,36 @@ import { BattlePageComponent } from './components/battle-page/battle-page.compon
 import { FighterComponent } from './components/fighter/fighter.component';
 import { TimerComponent } from './components/timer/timer.component';
 
-@NgModule({ declarations: [
-        AppComponent,
-        MainLayoutComponent,
-        HeaderComponent,
-        LoginPageComponent,
-        UserPageComponent,
-        MessageWindowComponent,
-        HeroSearchPageComponent,
-        HeroCardComponent,
-        HeroesPageComponent,
-        KeyboardComponent,
-        UserInfoPageComponent,
-        UserHeroesComponent,
-        UserBattlesHistoryComponent,
-        UserPowersupsComponent,
-        FavouriteHeroCardComponent,
-        HeroInfoPageComponent,
-        BattlePageComponent,
-        FighterComponent,
-        TimerComponent
-    ],
-    bootstrap: [AppComponent], imports: [BrowserModule, AppRoutingModule, FormsModule, ReactiveFormsModule], providers: [LocalStorageService, AuthService, MessageService, HeroesService, provideHttpClient(withInterceptorsFromDi())] })
+@NgModule({
+	declarations: [
+		AppComponent,
+		MainLayoutComponent,
+		HeaderComponent,
+		LoginPageComponent,
+		UserPageComponent,
+		MessageWindowComponent,
+		HeroSearchPageComponent,
+		HeroCardComponent,
+		HeroesPageComponent,
+		KeyboardComponent,
+		UserInfoPageComponent,
+		UserHeroesComponent,
+		UserBattlesHistoryComponent,
+		UserPowersupsComponent,
+		FavouriteHeroCardComponent,
+		HeroInfoPageComponent,
+		BattlePageComponent,
+		FighterComponent,
+		TimerComponent
+	],
+	bootstrap: [AppComponent],
+	imports: [BrowserModule, AppRoutingModule, FormsModule, ReactiveFormsModule],
+	providers: [
+		LocalStorageService,
+		AuthService,
+		MessageService,
+		HeroesService,
+		provideHttpClient(withXhr(), withInterceptorsFromDi())
+	]
+})
 export class AppModule {}

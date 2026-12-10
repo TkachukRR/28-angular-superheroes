@@ -1,14 +1,15 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Hero } from '../../interfaces';
 import { UserSessionService } from '../../services/user-session.service';
 import { LocalStorageService } from '../../services/localStorage.service';
 
 @Component({
-    selector: 'app-hero-card',
-    templateUrl: './hero-card.component.html',
-    styleUrls: ['./hero-card.component.scss'],
-    standalone: false
+	selector: 'app-hero-card',
+	templateUrl: './hero-card.component.html',
+	styleUrls: ['./hero-card.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class HeroCardComponent {
 	public isFavourite = false;

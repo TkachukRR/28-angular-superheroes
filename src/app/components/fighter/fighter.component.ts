@@ -1,11 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Hero } from 'src/app/shared/interfaces';
 
 @Component({
-    selector: 'app-fighter',
-    templateUrl: './fighter.component.html',
-    styleUrls: ['./fighter.component.scss'],
-    standalone: false
+	selector: 'app-fighter',
+	templateUrl: './fighter.component.html',
+	styleUrls: ['./fighter.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class FighterComponent {
 	@Input() public fighter!: Hero;

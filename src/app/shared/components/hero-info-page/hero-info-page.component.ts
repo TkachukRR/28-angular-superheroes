@@ -1,14 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { HeroesService } from '../../services/heroes.service';
 import { Hero } from '../../interfaces';
 
 @Component({
-    selector: 'app-hero-info-page',
-    templateUrl: './hero-info-page.component.html',
-    styleUrls: ['./hero-info-page.component.scss'],
-    standalone: false
+	selector: 'app-hero-info-page',
+	templateUrl: './hero-info-page.component.html',
+	styleUrls: ['./hero-info-page.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class HeroInfoPageComponent implements OnInit {
 	public hero!: Hero;

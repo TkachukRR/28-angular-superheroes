@@ -1,10 +1,11 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'app-timer',
-    templateUrl: './timer.component.html',
-    styleUrls: ['./timer.component.scss'],
-    standalone: false
+	selector: 'app-timer',
+	templateUrl: './timer.component.html',
+	styleUrls: ['./timer.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class TimerComponent implements OnInit {
 	public seconds!: number;
